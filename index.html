@@ -164,6 +164,32 @@ button{font-family:inherit;cursor:pointer}
 .lab-doc ul{margin:0;padding-left:18px}
 .lab-doc li{margin:0 0 6px}
 .lab-doc p{margin:0 0 16px}
+/* sample delivery visit log */
+.flab{display:block;font-size:16px;font-weight:700;color:var(--ink);margin:0 0 7px}
+.chips.two{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.chips.yn{grid-template-columns:repeat(2,minmax(120px,180px))}
+.chips.two .chip,.chips.yn .chip{min-height:60px;font-size:17px}
+.smp-doc .smp-h{font-size:30px;font-weight:700;color:var(--ink);line-height:1.15;margin:6px 0 8px}
+.smp-doc .smp-intro{margin:0 0 6px}
+.smp-doc .smp-intro b{color:var(--ink)}
+.smp-doc .smp-small{font-size:13px;color:#626C7C;margin:0 0 6px}
+.smp-sec{font-size:20px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--sky);padding:0 0 4px;margin:20px 0 12px}
+.smp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-items:end}
+.smp-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.smp-f{min-width:0}
+.smp-f.wide{grid-column:span 2}
+.smp-f .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 5px;line-height:1.3}
+.smp-f .v{min-height:42px;border:1.5px solid var(--sky);border-radius:10px;padding:8px 12px;color:var(--ink);font-weight:700;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.smp-f .v.opts{font-weight:400;display:flex;flex-direction:column;gap:3px}
+.smp-f .v.yn{font-weight:400;display:flex;flex-direction:row;gap:22px}
+.smp-f .v.empty{color:#626C7C;font-weight:400}
+.cb{display:inline-flex;align-items:center;gap:8px}
+.cb i{flex:none;width:17px;height:17px;border:1.5px solid var(--ink);border-radius:4px;display:inline-grid;place-items:center}
+.cb.on{font-weight:700}
+.cb.on i::after{content:"";width:9px;height:9px;border-radius:2px;background:var(--ink)}
+.smp-doc .smp-ack{margin:0 0 6px}
+.smp-doc .smp-dep{font-size:15px;color:#626C7C;margin:0 0 8px}
+@media (max-width:760px){.smp-grid,.smp-grid.g2{grid-template-columns:1fr}.smp-f.wide{grid-column:auto}}
 .fld .help{font-size:15px;color:var(--text);margin:8px 0 0}
 .btn-cam{min-height:50px;padding:0 20px;font-size:17px;gap:10px;margin-top:10px}
 .btn-cam svg{width:24px;height:24px;flex:none}
@@ -257,6 +283,7 @@ select.inp option{color:var(--ink)}
 .s-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 32px 22px;border-top:1px solid var(--sky-lt);flex:none}
 .s-foot .spacer{flex:1}
 details.settings{padding:0 32px 18px}
+details.settings[open]{max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid var(--sky-lt)}
 details.settings summary{font-weight:700;color:var(--ink);font-size:17px;padding:10px 0;cursor:pointer}
 .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;padding-top:8px}
 .set-grid textarea{width:100%;min-height:170px;border-radius:14px;border:2px solid var(--sky-lt);padding:12px 14px;font-size:16px;color:var(--ink);line-height:1.5}
@@ -371,7 +398,7 @@ Bioscript Center.</h1>
             <div class="err" id="errEid"></div>
           </div>
           <div class="fld">
-            <label for="fEmail" data-t="fEmail"></label>
+            <label for="fEmail"><span data-t="fEmail"></span> <span class="opt" id="emailOpt" data-t="optional" hidden></span></label>
             <input class="inp ltr" id="fEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
             <div class="err" id="errEmail"></div>
           </div>
@@ -383,6 +410,11 @@ Bioscript Center.</h1>
           <div class="fld" id="fldCompany">
             <label for="fCompany"><span data-t="fCompany"></span> <span class="opt" data-t="optional"></span></label>
             <input class="inp" id="fCompany" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="fld" id="fldPosition" hidden>
+            <label for="fPosition" data-t="fPosition"></label>
+            <input class="inp" id="fPosition" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="80" enterkeyhint="next">
+            <div class="err" id="errPosition"></div>
           </div>
           <div class="fld" id="fldLicense" hidden>
             <label for="fLicense" data-t="fLicense"></label>
@@ -396,10 +428,40 @@ Bioscript Center.</h1>
         </div>
       </div>
 
+      <div class="sec" id="secSample" hidden>
+        <span class="label" data-t="secSample"></span>
+        <div class="fld">
+          <span class="flab" data-t="fDType"></span>
+          <div class="chips two" id="dtypeChips"></div>
+          <div class="err" id="errDType"></div>
+        </div>
+        <div class="grid2" style="margin-top:18px">
+          <div class="fld">
+            <label for="fCourier" data-t="fCourier"></label>
+            <input class="inp" id="fCourier" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="80" enterkeyhint="next">
+            <div class="err" id="errCourier"></div>
+          </div>
+          <div class="fld">
+            <label for="fBooking"><span data-t="fBooking"></span> <span class="opt" data-t="optional"></span></label>
+            <input class="inp ltr" id="fBooking" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="60" dir="ltr" enterkeyhint="done">
+          </div>
+        </div>
+        <div class="fld" style="margin-top:18px">
+          <span class="flab" data-t="fUrgent"></span>
+          <div class="chips yn" id="urgentChips"></div>
+          <div class="err" id="errUrgent"></div>
+        </div>
+      </div>
+
       <fieldset class="sec" id="secHost">
         <legend class="label" data-t="secHost"></legend>
         <div class="chips hosts" id="hostChips"></div>
         <div class="err" id="errHost"></div>
+        <div class="fld" id="fldHostOther" hidden style="margin-top:16px;max-width:560px">
+          <label for="fHostOther" data-t="fHostOther"></label>
+          <input class="inp" id="fHostOther" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="80" enterkeyhint="done">
+          <div class="err" id="errHostOther"></div>
+        </div>
       </fieldset>
 
       <div class="sec">
@@ -480,6 +542,40 @@ Bioscript Center.</h1>
         <div class="sig-row"><span class="sig-who"></span><button type="button" class="link-btn" id="labStaffClear">Clear</button></div>
       </div>
       <div class="submit-row"><button type="button" class="btn btn-primary btn-xl" id="labSignBtn">Sign and finish <span class="arrow">→</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAMPLE DELIVERY VISIT LOG (English only) ================= -->
+<section class="screen" id="smp" aria-label="Sample delivery visit log" lang="en" dir="ltr">
+  <header class="topbar">
+    <img class="lockup sm js-logo" alt="Bioscript by Qaly Health Shield">
+    <span class="spacer"></span>
+    <button class="btn btn-secondary btn-ghost" id="smpBack">Back</button>
+  </header>
+  <div class="form-scroll" id="smpScroll">
+    <div class="form-wrap">
+      <div class="f-head">
+        <h2 class="headline js-dot" data-src="Please check and sign."></h2>
+        <p class="lead">Your details are already filled in. Please check them, then sign on arrival at the bottom.</p>
+      </div>
+      <div class="lab-doc smp-doc" id="smpDoc"></div>
+      <div class="sig-box">
+        <span class="label">Signature on arrival</span>
+        <p class="sig-note">By signing, you confirm the delivery person acknowledgment above.</p>
+        <div class="sig-pad"><canvas id="smpSigPad" aria-label="Signature on arrival"></canvas><span class="sig-hint" id="smpSigHint">Sign here with your finger</span></div>
+        <div class="sig-row"><span class="sig-who" id="smpWho"></span><button type="button" class="link-btn" id="smpSigClear">Clear</button></div>
+        <div class="err" id="errSmpSig" role="alert"></div>
+      </div>
+      <div class="sig-box lab-staff">
+        <span class="label">For Client Care <span class="opt">(reception)</span></span>
+        <p class="sig-note">Reception can write who received the package. If this is left empty, it can be added later on the records screen, or written by hand on the printed log.</p>
+        <input class="inp" id="smpRcv" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Received by (Client Care)" aria-label="Received by (Client Care)">
+        <span class="flab" style="margin:8px 0 0">Out of hours</span>
+        <div class="chips yn" id="oohChips"></div>
+        <p class="sig-note" id="oohHelp" style="font-size:15px"></p>
+      </div>
+      <div class="submit-row"><button type="button" class="btn btn-primary btn-xl" id="smpSignBtn">Sign and finish <span class="arrow">→</span></button></div>
     </div>
   </div>
 </section>
@@ -586,6 +682,7 @@ Bioscript Center.</h1>
     <div class="seg" role="group" aria-label="Period">
       <button data-period="today" aria-pressed="true">Today</button>
       <button data-period="inside" aria-pressed="false">Still inside</button>
+      <button data-period="samples" aria-pressed="false">Sample drop-offs</button>
       <button data-period="7d" aria-pressed="false">Last 7 days</button>
       <button data-period="30d" aria-pressed="false">Last 30 days</button>
       <button data-period="all" aria-pressed="false">All</button>
@@ -611,6 +708,40 @@ Bioscript Center.</h1>
         <p class="help">One per line: English | Arabic. The Arabic part is optional.</p>
         <button class="btn btn-secondary" id="saveHosts" style="margin-top:12px">Save list</button>
       </div>
+      <div class="fld">
+        <label for="setDeliver">“Who the delivery is for” list</label>
+        <textarea id="setDeliver" spellcheck="false" autocorrect="off"></textarea>
+        <p class="help">Shown for Sample drop-off and Delivery or courier. One per line: English | Arabic. “Someone else” (type a name) is always added.</p>
+        <button class="btn btn-secondary" id="saveDeliver" style="margin-top:12px">Save list</button>
+      </div>
+      <div class="fld">
+        <label for="setHoursFrom">Working hours (for “Out of hours” on the sample log)</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input class="inp" id="setHoursFrom" type="time" style="max-width:160px" aria-label="Opens at">
+          <span>to</span>
+          <input class="inp" id="setHoursTo" type="time" style="max-width:160px" aria-label="Closes at">
+          <select class="inp" id="setDays" style="max-width:280px" aria-label="Working days">
+            <option value="12345">Monday to Friday</option>
+            <option value="123456">Monday to Saturday</option>
+            <option value="01234">Sunday to Thursday</option>
+            <option value="0123456">Every day</option>
+          </select>
+        </div>
+        <p class="help">A sample delivered outside these hours is marked “Out of hours: Yes”. Reception can change it on the log.</p>
+        <button class="btn btn-secondary" id="saveHours" style="margin-top:12px">Save hours</button>
+      </div>
+      <div class="fld" style="grid-column:1/-1">
+        <label for="setLabMail">Daily sample log: email it to the laboratory team</label>
+        <input class="inp" id="setLabMail" type="text" inputmode="email" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="lab@bioscriptcenter.com; second.person@bioscriptcenter.com">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center">
+          <span>Send it every day at</span>
+          <input class="inp" id="setLabTime" type="time" style="max-width:160px" aria-label="Send time">
+          <button class="btn btn-secondary" id="saveLabMail">Save</button>
+          <button class="btn btn-secondary" id="sendLabNow">Send today's log now</button>
+        </div>
+        <p class="help" id="labStatus" role="status"></p>
+        <p class="help">Every day at this time, this iPad emails the laboratory team one PDF with the sample delivery logs and the Emirates ID scans. A delivery after this time goes in the next day's email. If the iPad is off or offline at that time, it sends as soon as the page is open again. Separate several addresses with “;”. It uses the same Power Automate link as the NDA emails.</p>
+      </div>
       <div class="fld" style="grid-column:1/-1">
         <label for="setMailUrl">Email the signed NDA to the visitor</label>
         <input class="inp" id="setMailUrl" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Paste the Power Automate link (https://…)">
@@ -625,13 +756,14 @@ Bioscript Center.</h1>
           <button class="btn btn-secondary" id="setupQrBtn">Set up another iPad</button>
         </div>
         <p class="help">Shows a code to scan with the other iPad's Camera. It turns emails on there in one step.</p>
-        <p class="help">Page version: 7 Dec 2026 (sign-out). If an iPad shows an older date, close the page and open the link again.</p>
+        <p class="help">Page version: 9 Dec 2026 (sample log). If an iPad shows an older date, close the page and open the link again.</p>
       </div>
     </div>
   </details>
   <div class="s-foot">
     <span class="note" id="sNote"></span>
     <span class="spacer"></span>
+    <button class="btn btn-secondary" id="smpPdfBtn" hidden>Sample logs PDF</button>
     <button class="btn btn-secondary" id="xlsBtn">Export to Excel</button>
     <button class="btn btn-primary" id="pdfBtn">Save this list as PDF</button>
   </div>
@@ -684,6 +816,18 @@ Bioscript Center.</h1>
     <p class="help" id="setupStatus" role="status" style="margin:0 0 16px"></p>
     <div class="row">
       <button class="btn btn-primary" id="setupDone">Finish</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="rcvModal" role="dialog" aria-modal="true" aria-labelledby="rcvTitle" lang="en" dir="ltr">
+  <div class="dialog">
+    <h3 id="rcvTitle">Sample received by<span class="stop">.</span></h3>
+    <p id="rcvText"></p>
+    <input class="inp" id="rcvName" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Client Care staff name" style="margin:0 0 20px">
+    <div class="row">
+      <button class="btn btn-secondary" id="rcvNo">Cancel</button>
+      <button class="btn btn-primary" id="rcvYes">Save</button>
     </div>
   </div>
 </div>
@@ -2036,6 +2180,24 @@ T.en.mailLater = 'Your signed agreement will be emailed to {email} shortly.';
 T.ar.mailSending = 'جارٍ إرسال الاتفاقية الموقّعة إلى {email}…';
 T.ar.mailSent = 'تم إرسال الاتفاقية الموقّعة إلى {email}.';
 T.ar.mailLater = 'سيتم إرسال الاتفاقية الموقّعة إلى {email} قريبًا.';
+Object.assign(T.en, {
+  fPosition:'Position or title', secSample:'Delivery details', fDType:'Delivery type', dtProvider:'Approved collection provider', dtClient:'Client / facility / referral lab',
+  fCourier:'Delivering company or courier', fBooking:'Booking reference / waybill or tracking no.', fUrgent:'Urgent sample (e.g. rapid neonatal genome)', yes:'Yes', no:'No',
+  secDeliver:'Who the delivery is for', someoneElse:'Someone else', fHostOther:'Name of the person or team',
+  eidHelpSample:'Type the full 15-digit number, then scan the card with the iPad camera.', eidScanBtn:'Scan the Emirates ID',
+  ePosition:'Please enter your position or title.', eDType:'Please choose the delivery type.', eCourier:'Please enter the delivering company or courier.', eUrgent:'Please choose Yes or No.',
+  eEidFull:'Please type your full Emirates ID number (15 digits, starting with 784).', eEidScan:'Please scan your Emirates ID card.', eDeliver:'Please choose who the delivery is for.', eHostOther:'Please type the name.',
+  thanksSample:'You signed in at {time}. Please hand the package and the Chain-of-Custody Form to Client Care at reception. Before you leave, please sign out on this iPad.'
+});
+Object.assign(T.ar, {
+  fPosition:'المسمى الوظيفي', secSample:'تفاصيل التسليم', fDType:'نوع التسليم', dtProvider:'مزوّد معتمد لجمع العيّنات', dtClient:'عميل / منشأة / مختبر إحالة',
+  fCourier:'شركة التوصيل أو المندوب', fBooking:'رقم الحجز / بوليصة الشحن أو رقم التتبع', fUrgent:'عيّنة عاجلة (مثل فحص الجينوم السريع لحديثي الولادة)', yes:'نعم', no:'لا',
+  secDeliver:'لمن هذا التسليم', someoneElse:'شخص آخر', fHostOther:'اسم الشخص أو الفريق',
+  eidHelpSample:'اكتب الرقم كاملًا (15 رقمًا)، ثم امسح البطاقة بكاميرا الجهاز.', eidScanBtn:'مسح بطاقة الهوية الإماراتية',
+  ePosition:'يُرجى إدخال المسمى الوظيفي.', eDType:'يُرجى اختيار نوع التسليم.', eCourier:'يُرجى إدخال اسم شركة التوصيل أو المندوب.', eUrgent:'يُرجى اختيار نعم أو لا.',
+  eEidFull:'يُرجى كتابة رقم الهوية الإماراتية كاملًا (15 رقمًا يبدأ بـ 784).', eEidScan:'يُرجى مسح بطاقة الهوية الإماراتية.', eDeliver:'يُرجى اختيار لمن هذا التسليم.', eHostOther:'يُرجى كتابة الاسم.',
+  thanksSample:'سُجّل دخولك الساعة {time}. يُرجى تسليم الطرد ونموذج سلسلة الحيازة إلى خدمة العملاء في الاستقبال. وقبل المغادرة، يُرجى تسجيل الخروج على هذا الجهاز.'
+});
 
 var ICON = {   // 2pt dark-blue line icons, each with one Mars orange dot (brand icon style)
   meeting:'<circle cx="11" cy="8" r="3.5"/><path d="M4 20.5c0-3.9 3.1-7 7-7s7 3.1 7 7"/><circle cx="18.6" cy="5.2" r="2.2" fill="#F26B1D" stroke="none"/>',
@@ -2064,7 +2226,8 @@ var DEPTS = [
   {k:'support',   en:'Client Support', ar:'دعم العملاء'},
   {k:'finance',   en:'Finance',        ar:'المالية'},
   {k:'dg',        en:'DG Office',      ar:'مكتب المدير العام'},
-  {k:'lab',       en:'Lab',            ar:'المختبر'}
+  {k:'lab',       en:'Lab',            ar:'المختبر'},
+  {k:'reception', en:'Reception area', ar:'منطقة الاستقبال'}
 ];
 function deptLabel(k, l){ for (var i=0;i<DEPTS.length;i++) if (DEPTS[i].k === k) return DEPTS[i][l||'en']; return k || ''; }
 function renderDept(){
@@ -2077,6 +2240,21 @@ var DEFAULT_HOSTS = [
   {en:'Genomics laboratory', ar:'مختبر الجينوم'},
   {en:'Clinic', ar:'العيادة'},
   {en:'Pharmacy', ar:'الصيدلية'},
+  {en:'Corporate Services', ar:'الخدمات المؤسسية'},
+  {en:'Management office', ar:'مكتب الإدارة'},
+  {en:'Not sure', ar:'غير متأكد'}
+];
+var DEFAULT_DELIVER = [   // "Who the delivery is for" (Sample drop-off, Delivery or courier)
+  {en:'Client Care (reception)', ar:'خدمة العملاء (الاستقبال)'},
+  {en:'Genomics laboratory', ar:'مختبر الجينوم'},
+  {en:'Clinic', ar:'العيادة'},
+  {en:'Pharmacy', ar:'الصيدلية'},
+  {en:'HR', ar:'الموارد البشرية'},
+  {en:'IT', ar:'تقنية المعلومات'},
+  {en:'Finance', ar:'المالية'},
+  {en:'Marketing', ar:'التسويق'},
+  {en:'Client Support', ar:'دعم العملاء'},
+  {en:'DG Office', ar:'مكتب المدير العام'},
   {en:'Corporate Services', ar:'الخدمات المؤسسية'},
   {en:'Management office', ar:'مكتب الإدارة'},
   {en:'Not sure', ar:'غير متأكد'}
@@ -2094,6 +2272,8 @@ if (!Array.isArray(records)) records = [];
 var settings = store.get('bsv.settings', {}) || {};
 if (!settings.ipadName) settings.ipadName = 'Reception iPad';
 if (!Array.isArray(settings.hosts) || !settings.hosts.length) settings.hosts = DEFAULT_HOSTS.slice();
+if (!Array.isArray(settings.deliverTo) || !settings.deliverTo.length) settings.deliverTo = DEFAULT_DELIVER.slice();
+if (!settings.hours || !/^\d\d:\d\d$/.test(settings.hours.from || '') || !/^\d\d:\d\d$/.test(settings.hours.to || '')) settings.hours = {from: '08:00', to: '17:00', days: '12345'};
 function saveSettings(){ return store.set('bsv.settings', settings); }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 
@@ -2406,7 +2586,12 @@ function resetState(){ state = {type:null, host:null}; }
 /* ---------------- ID rules by reason for visit ---------------- */
 var EID_REQ = {meeting:1, contractor:1, interview:1, supplier:1, other:1};   // Emirates ID number or photo needed
 var LIC_REQ = {contractor:1, supplier:1, other:1};                          // trade license number needed
-function eidNeeded(){ return !!(state && state.type && EID_REQ[state.type]); }
+function eidNeeded(){ return !!(state && state.type && (EID_REQ[state.type] || state.type === 'sample')); }
+var DELIVER_TYPES = {sample:1, delivery:1};                                   // these show the "Who the delivery is for" list
+function isSample(){ return !!(state && state.type === 'sample'); }
+function isDeliv(){ return !!(state && state.type && DELIVER_TYPES[state.type]); }
+function hostList(){ return isDeliv() ? settings.deliverTo : settings.hosts; }
+function tidy(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
 function licNeeded(){ return !!(state && state.type && LIC_REQ[state.type]); }
 function licClean(v){ return toLatinDigits(v).replace(/\s+/g, ' ').trim().toUpperCase(); }
 function licOk(v){ return v.length >= 2 && /^[A-Z0-9][A-Z0-9 .\/\-]*$/.test(v); }
@@ -2415,6 +2600,15 @@ function updateTypeFields(){
   $('#eidOpt').hidden = !state.type || eReq;
   $('#fldLicense').hidden = !lReq;
   $('#fldAddress').hidden = !ndaNeeded();
+  var smp = isSample(), L = T[lang];
+  $('#fldPosition').hidden = !smp; $('#secSample').hidden = !smp; $('#fldDept').hidden = smp; $('#emailOpt').hidden = !smp;
+  var hp = $('#fldEid .help'); hp.setAttribute('data-t', smp ? 'eidHelpSample' : 'eidHelp'); hp.textContent = L[hp.getAttribute('data-t')];
+  var cb = $('#eidCamBtn [data-t]'); cb.setAttribute('data-t', smp ? 'eidScanBtn' : 'eidPhotoBtn'); cb.textContent = L[cb.getAttribute('data-t')];
+  var lg = $('#secHost legend'); lg.setAttribute('data-t', isDeliv() ? 'secDeliver' : 'secHost'); lg.textContent = L[lg.getAttribute('data-t')];
+  if (!smp){ ['#errPosition', '#errDType', '#errCourier', '#errUrgent'].forEach(function(e){ setErr($(e), null); }); $('#fPosition').removeAttribute('aria-invalid'); $('#fCourier').removeAttribute('aria-invalid'); }
+  else { setErr($('#errDept'), null); $('#fDept').removeAttribute('aria-invalid'); if (!$('#fEmail').value.trim()){ setErr($('#errEmail'), null); $('#fEmail').removeAttribute('aria-invalid'); } }
+  var ek = $('#errEid').getAttribute('data-k');
+  if (!smp && (ek === 'eEidFull' || ek === 'eEidScan')){ setErr($('#errEid'), null); $('#fEid').removeAttribute('aria-invalid'); }
   if (!eReq && $('#errEid').getAttribute('data-k') === 'eEidNeed'){ setErr($('#errEid'), null); $('#fEid').removeAttribute('aria-invalid'); }
   if (!lReq){ setErr($('#errLicense'), null); $('#fLicense').removeAttribute('aria-invalid'); }
 }
@@ -2506,9 +2700,29 @@ function renderChips(){
       '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#021A91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[t.k]+'</svg></span>' +
       '<span>'+esc(t[lang])+'</span>'+TICK+'</button>';
   }).join('');
-  $('#hostChips').innerHTML = settings.hosts.map(function(h, i){
+  renderHostChips(); renderSampleChips();
+}
+function renderHostChips(){
+  var list = hostList(), dv = isDeliv();
+  var html = list.map(function(h, i){
     var label = lang === 'ar' && h.ar ? h.ar : h.en;
     return '<button type="button" class="chip" data-host="'+i+'" aria-pressed="'+(state.host===i)+'"><span>'+esc(label)+'</span>'+TICK+'</button>';
+  });
+  if (dv){   // "Someone else": the visitor types the name (placed before "Not sure")
+    var other = '<button type="button" class="chip" data-host="-1" aria-pressed="'+(state.host===-1)+'"><span>'+esc(T[lang].someoneElse)+'</span>'+TICK+'</button>';
+    var ns = -1; list.forEach(function(h, i){ if (/^not sure$/i.test(h.en)) ns = i; });
+    if (ns >= 0) html.splice(ns, 0, other); else html.push(other);
+  }
+  $('#hostChips').innerHTML = html.join('');
+  $('#fldHostOther').hidden = state.host !== -1;
+}
+function renderSampleChips(){
+  var L = T[lang];
+  $('#dtypeChips').innerHTML = [['provider', L.dtProvider], ['client', L.dtClient]].map(function(o){
+    return '<button type="button" class="chip" data-v="'+o[0]+'" aria-pressed="'+(state.dtype===o[0])+'"><span>'+esc(o[1])+'</span>'+TICK+'</button>';
+  }).join('');
+  $('#urgentChips').innerHTML = [['yes', L.yes], ['no', L.no]].map(function(o){
+    return '<button type="button" class="chip" data-v="'+o[0]+'" aria-pressed="'+(state.urgent===o[0])+'"><span>'+esc(o[1])+'</span>'+TICK+'</button>';
   }).join('');
 }
 function setErr(el, msg, key){
@@ -2520,8 +2734,9 @@ function startForm(l){
   lang = l || 'en';
   resetState();
   busy = false; ndaSig = null; labSig = labStaffSig = null; labStaffName = ''; $('#submitBtn').disabled = false; $('#ndaSignBtn').disabled = false; $('#labSignBtn').disabled = false; $('#labStaffName').value = '';
+  smpSig = null; smpRcv = ''; smpOoh = null; smpOohAuto = null; eidPhotoFailed = false; $('#smpSignBtn').disabled = false; $('#smpRcv').value = '';
   $('#visitForm').reset(); setEidPhoto(null); updateTypeFields(); $('#fDept').value = ''; $('#fDept').classList.add('is-empty');
-  ['#fName','#fMobile','#fEid','#fEmail','#fLicense','#fDept'].forEach(function(s){ $(s).removeAttribute('aria-invalid'); });
+  ['#fName','#fMobile','#fEid','#fEmail','#fLicense','#fDept','#fPosition','#fCourier','#fBooking','#fHostOther'].forEach(function(s){ $(s).removeAttribute('aria-invalid'); });
   $$('#form .err').forEach(function(e){ setErr(e, null); });
   applyLang();
   show('form');
@@ -2551,11 +2766,19 @@ function progressValue(){
   if ($('#fName').value.trim().length >= 2) n++;
   if (mobileOk($('#fMobile').value)) n++;
   if (emailOk($('#fEmail').value.trim())) n++;
-  if (state.host != null) n++;
+  if (state.host != null && (state.host !== -1 || tidy($('#fHostOther').value).length >= 2)) n++;
   if ($('#fConsent').checked) n++;
   var total = 7;
-  if ($('#fDept').value) n++;
-  if (eidNeeded()){ total++; var ev = $('#fEid').value; if (eidPhoto || (eidDigits(ev) && eidOk(ev))) n++; }
+  if ($('#fDept').value || isSample()) n++;
+  if (isSample()){
+    if (!$('#fEmail').value.trim()) n++;
+    total += 4;
+    if (tidy($('#fPosition').value).length >= 2) n++;
+    if (state.dtype) n++;
+    if (tidy($('#fCourier').value).length >= 2) n++;
+    if (state.urgent) n++;
+    total++; var sv = $('#fEid').value; if (eidPhoto && eidDigits(sv).length === 15 && eidOk(sv)) n++;
+  } else if (eidNeeded()){ total++; var ev = $('#fEid').value; if (eidPhoto || (eidDigits(ev) && eidOk(ev))) n++; }
   if (licNeeded()){ total++; if (licOk(licClean($('#fLicense').value))) n++; }
   return n / total;
 }
@@ -2563,17 +2786,34 @@ function updateProgress(){ var p = progressValue(); if (Math.abs(p - formBand.pr
 
 $('#typeChips').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if (!b) return;
+  var wasDeliv = isDeliv();
   state.type = b.getAttribute('data-type');
+  if (wasDeliv !== isDeliv()){ state.host = null; $('#fHostOther').value = ''; setErr($('#errHost'), null); setErr($('#errHostOther'), null); }
   $$('.chip', this).forEach(function(c){ c.setAttribute('aria-pressed', c === b); });
-  setErr($('#errType'), null); updateTypeFields(); updateProgress();
+  setErr($('#errType'), null); updateTypeFields(); renderHostChips(); updateProgress();
 });
 $('#hostChips').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if (!b) return;
   state.host = +b.getAttribute('data-host');
   $$('.chip', this).forEach(function(c){ c.setAttribute('aria-pressed', c === b); });
+  $('#fldHostOther').hidden = state.host !== -1;
+  if (state.host !== -1){ setErr($('#errHostOther'), null); $('#fHostOther').removeAttribute('aria-invalid'); }
+  else setTimeout(function(){ try { $('#fHostOther').focus(); } catch(x){} }, 60);
   setErr($('#errHost'), null); updateProgress();
 });
-['#fName','#fMobile','#fEid','#fEmail','#fCompany','#fLicense'].forEach(function(s){
+$('#dtypeChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  state.dtype = b.getAttribute('data-v');
+  $$('.chip', this).forEach(function(c){ c.setAttribute('aria-pressed', c === b); });
+  setErr($('#errDType'), null); updateProgress();
+});
+$('#urgentChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  state.urgent = b.getAttribute('data-v');
+  $$('.chip', this).forEach(function(c){ c.setAttribute('aria-pressed', c === b); });
+  setErr($('#errUrgent'), null); updateProgress();
+});
+['#fName','#fMobile','#fEid','#fEmail','#fCompany','#fLicense','#fPosition','#fCourier','#fBooking','#fHostOther'].forEach(function(s){
   $(s).addEventListener('input', function(){ this.removeAttribute('aria-invalid'); var e = this.parentNode.querySelector('.err'); if (e) setErr(e, null); updateProgress(); });
 });
 $('#fConsent').addEventListener('change', function(){ setErr($('#errConsent'), null); updateProgress(); });
@@ -2587,6 +2827,9 @@ $('#fDept').addEventListener('change', function(){ this.classList.toggle('is-emp
 $('#fEmail').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); $('#fCompany').focus(); } });
 $('#fCompany').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); if (!$('#fldLicense').hidden) $('#fLicense').focus(); else this.blur(); } });
 $('#fLicense').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); this.blur(); } });
+$('#fBooking').addEventListener('input', function(e){ if (e.isComposing) return; cleanField(this, function(v){ return toLatinDigits(v); }); });
+$('#fCourier').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); $('#fBooking').focus(); } });
+['#fPosition', '#fBooking', '#fHostOther'].forEach(function(s){ $(s).addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); this.blur(); } }); });
 
 $('#langBtn').addEventListener('click', function(){
   lang = lang === 'en' ? 'ar' : 'en';
@@ -2602,7 +2845,9 @@ $('#visitForm').addEventListener('submit', function(e){
   var L = T[lang], first = null;
   setErr($('#errSubmit'), null);
   var name = $('#fName').value.replace(/\s+/g,' ').trim(), mobile = mobileClean($('#fMobile').value).trim(),
-      eid = eidFormat($('#fEid').value), email = $('#fEmail').value.trim(), company = $('#fCompany').value.replace(/\s+/g,' ').trim(), license = licNeeded() ? licClean($('#fLicense').value) : '', dept = $('#fDept').value, address = ndaNeeded() ? $('#fAddress').value.replace(/\s+/g,' ').trim().slice(0, 160) : '';
+      eid = eidFormat($('#fEid').value), email = $('#fEmail').value.trim(), company = $('#fCompany').value.replace(/\s+/g,' ').trim(), license = licNeeded() ? licClean($('#fLicense').value) : '', dept = $('#fDept').value,
+      smp = isSample(), position = smp ? tidy($('#fPosition').value).slice(0, 80) : '', courier = smp ? tidy($('#fCourier').value).slice(0, 80) : '',
+      booking = smp ? tidy(toLatinDigits($('#fBooking').value)).slice(0, 60) : '', hostOther = state.host === -1 ? tidy($('#fHostOther').value).slice(0, 80) : '', address = ndaNeeded() ? $('#fAddress').value.replace(/\s+/g,' ').trim().slice(0, 160) : '';
   function bad(inputSel, errSel, key){
     setErr($(errSel), L[key], key);
     if (inputSel) $(inputSel).setAttribute('aria-invalid', 'true');
@@ -2612,60 +2857,75 @@ $('#visitForm').addEventListener('submit', function(e){
   if (name.length < 2) bad('#fName', '#errName', 'eName');
   if (!mobileOk(mobile)) bad('#fMobile', '#errMobile', 'eMobile');
   if (!eidOk(eid)) bad('#fEid', '#errEid', 'eEid');
-  if (eidOk(eid) && eidNeeded() && !eidDigits(eid) && !eidPhoto) bad('#fEid', '#errEid', 'eEidNeed');
-  if (!emailOk(email)) bad('#fEmail', '#errEmail', 'eEmail');
-  if (!dept) bad('#fDept', '#errDept', 'eDept');
+  else if (smp && eidDigits(eid).length !== 15) bad('#fEid', '#errEid', 'eEidFull');
+  else if (smp && !eidPhoto && !eidPhotoFailed) bad('#fEid', '#errEid', 'eEidScan');
+  else if (eidNeeded() && !eidDigits(eid) && !eidPhoto) bad('#fEid', '#errEid', 'eEidNeed');
+  if (!(smp && !email) && !emailOk(email)) bad('#fEmail', '#errEmail', 'eEmail');
+  if (!dept && !smp) bad('#fDept', '#errDept', 'eDept');
+  if (smp && position.length < 2) bad('#fPosition', '#errPosition', 'ePosition');
   if (licNeeded() && !licOk(license)) bad('#fLicense', '#errLicense', 'eLicense');
-  if (state.host == null) bad(null, '#errHost', 'eHost');
+  if (smp && !state.dtype) bad(null, '#errDType', 'eDType');
+  if (smp && courier.length < 2) bad('#fCourier', '#errCourier', 'eCourier');
+  if (smp && !state.urgent) bad(null, '#errUrgent', 'eUrgent');
+  if (state.host == null) bad(null, '#errHost', isDeliv() ? 'eDeliver' : 'eHost');
+  else if (state.host === -1 && hostOther.length < 2) bad('#fHostOther', '#errHostOther', 'eHostOther');
   if (!$('#fConsent').checked) bad(null, '#errConsent', 'eConsent');
   if (first){
-    if (current === 'nda' || current === 'lab') show('form');
-    ndaSig = null; labSig = labStaffSig = null;
+    if (current === 'nda' || current === 'lab' || current === 'smp') show('form');
+    ndaSig = null; labSig = labStaffSig = null; smpSig = null;
     setErr($('#errSubmit'), L.eCheck, 'eCheck');
     var box = first.closest('.sec, .fld') || first;
     box.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'center'});
     if (first.tagName === 'INPUT' || first.tagName === 'SELECT') setTimeout(function(){ first.focus(); }, 350);
     return;
   }
-  var now = new Date(), host = settings.hosts[state.host] || {en:''};
+  var now = new Date(), host = state.host === -1 ? {en: hostOther, ar: hostOther} : (hostList()[state.host] || {en:''});
   var rec = {
     id: now.getTime().toString(36) + Math.random().toString(36).slice(2,6),
     ref: pad(now.getMonth()+1) + pad(now.getDate()) + '-' + Math.random().toString(36).slice(2,6).toUpperCase(),
-    ts: now.toISOString(), type: state.type, name: name, mobile: mobile, eid: eid, email: email, company: company, license: license, dept: dept, address: address, eidPhoto: !!eidPhoto,
+    ts: now.toISOString(), type: state.type, name: name, mobile: mobile, eid: eid, email: email, company: company || courier, license: license, dept: smp ? 'reception' : dept, address: address, eidPhoto: !!eidPhoto,
     host: host.en, hostAr: host.ar || '', lang: lang, consent: true, device: settings.ipadName
   };
+  if (state.host === -1) rec.hostOther = true;
+  if (smp) rec.smp = {position: position, dtype: state.dtype, courier: courier, booking: booking, urgent: state.urgent === 'yes'};
   if (ndaNeeded() && !ndaSig){ openNda(rec); return; }
   if (labNeeded() && !labSig){ openLab(rec, ndaNeeded()); return; }
+  if (smp && !smpSig){ openSmp(rec); return; }
+  var smpBytes = smp ? smpSig : null; smpSig = null;
+  if (smpBytes){ rec.smp.at = now.toISOString(); rec.smp.receivedBy = smpRcv || ''; rec.smp.ooh = smpOoh == null ? outOfHours(now) : smpOoh; rec.smp.oohAuto = outOfHours(now); }
   var sigBytes = ndaNeeded() ? ndaSig : null; ndaSig = null;
   if (sigBytes) rec.nda = {signed: true, at: now.toISOString(), doc: 'NDA - Bioscript'};
   var labBytes = labNeeded() ? labSig : null, staffBytes = labNeeded() ? labStaffSig : null;
   if (labBytes) rec.lab = {signed: true, at: now.toISOString(), doc: LAB.ref, staffName: labStaffName || '', staffSig: !!staffBytes};
   labSig = labStaffSig = null; labStaffName = '';
-  busy = true; $('#submitBtn').disabled = true; $('#ndaSignBtn').disabled = true; $('#labSignBtn').disabled = true;
+  busy = true; $('#submitBtn').disabled = true; $('#ndaSignBtn').disabled = true; $('#labSignBtn').disabled = true; $('#smpSignBtn').disabled = true;
   (eidPhoto ? withTimeout(photoDb.put(rec.id, eidPhoto.bytes), 8000) : Promise.resolve())
   .then(function(){ return sigBytes ? withTimeout(photoDb.put(rec.id + ':sig', sigBytes), 8000).catch(function(){ rec.nda.sig = bytesToDataUrl(sigBytes, 'image/png'); }) : null; })
   .then(function(){ return labBytes ? withTimeout(photoDb.put(rec.id + ':lab', labBytes), 8000).catch(function(){ rec.lab.sig = bytesToDataUrl(labBytes, 'image/png'); }) : null; })
   .then(function(){ return staffBytes ? withTimeout(photoDb.put(rec.id + ':labstaff', staffBytes), 8000).catch(function(){ rec.lab.ssig = bytesToDataUrl(staffBytes, 'image/png'); }) : null; })
+  .then(function(){ return smpBytes ? withTimeout(photoDb.put(rec.id + ':smp', smpBytes), 8000).catch(function(){ rec.smp.sig = bytesToDataUrl(smpBytes, 'image/png'); }) : null; })
   .then(function(){
   records.push(rec);
   if (!store.set('bsv.records', records)){
     records.pop(); if (rec.eidPhoto) photoDb.del(rec.id).catch(function(){}); if (rec.nda) photoDb.del(rec.id + ':sig').catch(function(){});
     if (rec.lab){ photoDb.del(rec.id + ':lab').catch(function(){}); photoDb.del(rec.id + ':labstaff').catch(function(){}); }
+    if (rec.smp) photoDb.del(rec.id + ':smp').catch(function(){});
     setErr($('#errConsent'), L.eSave, 'eSave'); if (current === 'nda') setErr($('#errSig'), L.eSave, 'eSave'); if (current === 'lab') setErr($('#errLabSig'), 'This iPad could not save the visit. Please tell reception.', null);
+    if (current === 'smp') setErr($('#errSmpSig'), 'This iPad could not save the visit. Please tell reception.', null);
     return;
   }
-  setEidPhoto(null); sigPad.clear(); labPad.clear(); staffPad.clear(); $('#labStaffName').value = '';
+  setEidPhoto(null); sigPad.clear(); labPad.clear(); staffPad.clear(); $('#labStaffName').value = ''; smpPad.clear(); $('#smpRcv').value = ''; smpRcv = ''; smpOoh = smpOohAuto = null;
   document.activeElement && document.activeElement.blur && document.activeElement.blur();
   showThanks(rec);
   if (rec.nda && rec.email) queueMail(rec.id);
   }, function(err){
     if (err && err.sig){ if (rec.eidPhoto) photoDb.del(rec.id).catch(function(){}); if (current !== 'nda') show('nda'); setErr($('#errSig'), L.eSigSave, 'eSigSave'); return; }
-    if (current === 'nda' || current === 'lab') show('form');
-    rec.eidPhoto = false; setEidPhoto(null);
+    if (current === 'nda' || current === 'lab' || current === 'smp') show('form');
+    rec.eidPhoto = false; setEidPhoto(null); eidPhotoFailed = true;
     setErr($('#errEid'), L.ePhotoSave, 'ePhotoSave'); $('#fEid').setAttribute('aria-invalid', 'true');
     $('#fldEid').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'center'});
-  }).catch(function(err){ try { console.error(err); } catch(x){} setErr($('#errSubmit'), L.eSave || L.eCheck, 'eSave'); if (current === 'nda') setErr($('#errSig'), L.eSave || L.eCheck, 'eSave'); if (current === 'lab') setErr($('#errLabSig'), 'This iPad could not save the visit. Please tell reception.', null); })
-  .then(function(){ busy = false; $('#submitBtn').disabled = false; $('#ndaSignBtn').disabled = false; $('#labSignBtn').disabled = false; });
+  }).catch(function(err){ try { console.error(err); } catch(x){} setErr($('#errSubmit'), L.eSave || L.eCheck, 'eSave'); if (current === 'nda') setErr($('#errSig'), L.eSave || L.eCheck, 'eSave'); if (current === 'lab') setErr($('#errLabSig'), 'This iPad could not save the visit. Please tell reception.', null); if (current === 'smp') setErr($('#errSmpSig'), 'This iPad could not save the visit. Please tell reception.', null); })
+  .then(function(){ busy = false; $('#submitBtn').disabled = false; $('#ndaSignBtn').disabled = false; $('#labSignBtn').disabled = false; $('#smpSignBtn').disabled = false; });
 });
 
 /* ---------------- thank you ---------------- */
@@ -2677,7 +2937,7 @@ function showThanks(rec){
   var first = p.length > 1 && /^(dr|mr|mrs|ms|miss|prof|eng|engr|sheikh|h\.?e|د|م)\.?$/i.test(p[0]) ? p[0] + ' ' + p[1] : p[0];
   applyLang();
   setDisplay($('#thanksTitle'), fill(L.thanks, {name: first}), lang);
-  $('#thanksLead').textContent = fill(L.thanksLead, {time: fTime(d)});
+  $('#thanksLead').textContent = fill(rec.smp ? L.thanksSample : L.thanksLead, {time: fTime(d)});
   $('#thanksRef').textContent = rec.ref;
   show('thanks');
   requestAnimationFrame(function(){
@@ -2688,7 +2948,7 @@ function showThanks(rec){
   $('#savePdfBtn').disabled = false;
   $('#thanksSaved').textContent = '';
   if (rec.nda && rec.email && mailReady()) setThanksMail(rec, 'mailSending');
-  restartThanks(12);
+  restartThanks(rec.smp ? 16 : 12);
 }
 function setThanksMail(r, key){
   if (current !== 'thanks' || !lastRec || lastRec.id !== r.id) return;
@@ -2709,7 +2969,7 @@ $('#savePdfBtn').addEventListener('click', function(){
   if (!lastRec) return;
   var btn = this, L = T[lang], rec = lastRec;
   saving = true; btn.disabled = true; btn.textContent = L.saving; $('#thanksSaved').textContent = '';
-  savePdf(function(){ return makeRecordPdf(rec); }, 'Bioscript-visitor_' + rec.ref + '.pdf', lang)
+  savePdf(function(){ return makeRecordPdf(rec); }, recPdfName(rec), lang)
     .then(function(res){ if (res === 'saved') $('#thanksSaved').textContent = L.saved; })
     .catch(function(){ $('#thanksSaved').textContent = L.saveFail; })
     .then(function(){ saving = false; btn.disabled = false; btn.textContent = L.savePdf; if (current === 'thanks') restartThanks(20); });
@@ -2861,7 +3121,7 @@ var LAB = {
   note: "Internal note: This acknowledgement supports the laboratory quality system and visitor-control process. Final controlled release should be approved by the Quality function and Laboratory/Medical Director and aligned with the facility's current DHA-approved policies and procedures."
 };
 function isLabHost(h){ return !!h && /\blab|laborator|مختبر/i.test((h.en || '') + ' ' + (h.ar || '')); }
-function labNeeded(){ return !!state && (($('#fDept') && $('#fDept').value === 'lab') || (state.host != null && isLabHost(settings.hosts[state.host]))); }
+function labNeeded(){ if (!state || state.type === 'sample') return false; return ($('#fDept') && $('#fDept').value === 'lab') || (state.host != null && state.host >= 0 && isLabHost(hostList()[state.host])); }
 function labDetails(r){
   var d = new Date(r.ts);
   return [['Visitor Name', r.name], ['Organization', r.company || '–'], ['Contact No.', r.mobile], ['Email', r.email || '–'],
@@ -2965,14 +3225,14 @@ function loadLabSigs(r){
 }
 /* --- the two form pages in the visitor PDF, laid out like the printed form --- */
 function labCell(ctx, x, y, w, h, fill){ if (fill){ ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); } ctx.strokeStyle = '#B9DAF1'; ctx.lineWidth = .8; ctx.strokeRect(x, y, w, h); }
-function labCtl(ctx, logo, W){
+function labCtl(ctx, logo, W, rows){
   var x = 36, y = 30, w = W - 72, c3 = [172, 179, 172], h1 = 46, rh = 21;
   labCell(ctx, x, y, c3[0], h1); labCell(ctx, x + c3[0], y, c3[1], h1); labCell(ctx, x + c3[0] + c3[1], y, c3[2], h1);
   txt(ctx, 'Bioscript Center', x + c3[0] / 2, y + 28, {size: 12, weight: 700, color: '#021A91', align: 'center'});
   var lh = 30, lw = lh * logo.naturalWidth / logo.naturalHeight; if (lw > c3[1] - 20){ lw = c3[1] - 20; lh = lw * logo.naturalHeight / logo.naturalWidth; }
   ctx.drawImage(logo, x + c3[0] + (c3[1] - lw) / 2, y + (h1 - lh) / 2, lw, lh);
   arText(ctx, 'بايوسكريبت سنتر', x + c3[0] + c3[1] + c3[2] / 2 + 40, y + 28, 12, 700, '#021A91');
-  var rows = [[['Document Title', LAB.title, true]], [['Department / Section', LAB.dept], ['Issue #', LAB.issue]], [['Document Type', LAB.type], ['Reference #', LAB.ref]], [['Issue Date', LAB.issued], ['Next Revision Due', LAB.next]]];
+  rows = rows || [[['Document Title', LAB.title, true]], [['Department / Section', LAB.dept], ['Issue #', LAB.issue]], [['Document Type', LAB.type], ['Reference #', LAB.ref]], [['Issue Date', LAB.issued], ['Next Revision Due', LAB.next]]];
   var ly = y + h1, lab = 102, val1 = 180, lab2 = 93, val2 = w - lab - val1 - lab2;
   rows.forEach(function(r){
     labCell(ctx, x, ly, lab, rh, '#B9DAF1'); txt(ctx, r[0][0], x + 6, ly + 14, {size: 7.6, color: '#021A91'});
@@ -3049,6 +3309,205 @@ function labPages(cv, W, H, r, logo, sig, ssig, start, total){
     return toJpeg(cv).then(function(j2){ out.push(j2); return out; });
   });
 }
+
+/* =====================================================================
+   Sample delivery visit log (Laboratory, issue 01), English only, word for
+   word from "Bioscript_Sample_Delivery_Visit_Log - revised". Filled from the
+   sign-in details and signed on arrival by finger. The departure part (time
+   out and signature) is filled when the delivery person signs out.
+   Kept on this iPad only (not emailed).
+   ===================================================================== */
+var SMP = {
+  title: 'Sample delivery visit log', dept: 'Laboratory', issue: '01', type: 'Form', ref: '[to be assigned]', issued: '[on approval]', next: '[one year after issue]',
+  intro: [['Welcome to Bioscript Center. Please complete this log and sign it on arrival. Hand the package and the Chain-of-Custody Form (Annex C) to '], ['Client Care at reception', 1], ['. Please have your Emirates ID ready: reception will check it and record the '], ['full ID number', 1], ['.']],
+  applies: 'Applies to samples delivered directly (SOP BSC/LAB/L03/SOP0035, steps 8.5 to 8.7) · Specimen Receiving policy BSC/LAB/L02/PP002',
+  ack: 'I will hand the samples and the Chain-of-Custody Form only to authorized Bioscript Center staff at reception, stay in the reception or delivery area unless escorted, take no photographs or recordings, and follow all safety and emergency instructions. I confirm that the details above are correct. I agree that Bioscript Center may record them, including my full Emirates ID number, for security and chain-of-custody purposes, in line with the Personal Data Protection Law.',
+  foot: 'BIOSCRIPT CENTER - FZCO · Trade License No. 7664 · Dubai Silicon Oasis, Dubai, United Arab Emirates',
+  dtypes: [['provider', 'Approved collection provider'], ['client', 'Client / facility / referral lab']]
+};
+function smpRows(){ return [[['Document title', SMP.title, true]], [['Department / section', SMP.dept], ['Issue #', SMP.issue]], [['Document type', SMP.type], ['Reference #', SMP.ref]], [['Issue date', SMP.issued], ['Next revision due', SMP.next]]]; }
+function smpDType(k){ for (var i = 0; i < SMP.dtypes.length; i++) if (SMP.dtypes[i][0] === k) return SMP.dtypes[i][1]; return ''; }
+function hmMin(v){ var p = String(v || '').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function outOfHours(d){
+  var h = settings.hours || {}, days = String(h.days || '12345'), m = d.getHours() * 60 + d.getMinutes();
+  if (days.indexOf(String(d.getDay())) < 0) return true;
+  return m < hmMin(h.from || '08:00') || m >= hmMin(h.to || '17:00');
+}
+var DAYS_TXT = {'12345': 'Monday to Friday', '123456': 'Monday to Saturday', '01234': 'Sunday to Thursday', '0123456': 'every day'};
+function hoursText(){ var h = settings.hours || {}; return (DAYS_TXT[h.days] || 'Monday to Friday') + ', ' + (h.from || '08:00') + ' to ' + (h.to || '17:00'); }
+function smpField(k, v, cls, vcls){ return '<div class="smp-f' + (cls ? ' ' + cls : '') + '"><div class="k">' + esc(k) + '</div><div class="v' + (vcls ? ' ' + vcls : '') + '">' + v + '</div></div>'; }
+function smpBox(on, t){ return '<span class="cb' + (on ? ' on' : '') + '"><i></i>' + esc(t) + '</span>'; }
+function smpYN(v){ return smpBox(v === true, 'Yes') + smpBox(v === false, 'No'); }
+function renderSmp(r){
+  var d = new Date(r.ts), sm = r.smp || {};
+  $('#smpDoc').innerHTML =
+    '<table class="lab-ctl"><tr><th>Document title</th><td colspan="3" class="t">' + esc(SMP.title) + '</td></tr>' +
+    '<tr><th>Department / section</th><td>' + esc(SMP.dept) + '</td><th>Issue #</th><td>' + esc(SMP.issue) + '</td></tr>' +
+    '<tr><th>Document type</th><td>' + esc(SMP.type) + '</td><th>Reference #</th><td>' + esc(SMP.ref) + '</td></tr>' +
+    '<tr><th>Issue date</th><td>' + esc(SMP.issued) + '</td><th>Next revision due</th><td>' + esc(SMP.next) + '</td></tr></table>' +
+    '<h3 class="smp-h">' + esc(SMP.title) + '<span class="stop">.</span></h3>' +
+    '<p class="smp-intro">' + SMP.intro.map(function(p){ return p[1] ? '<b>' + esc(p[0]) + '</b>' : esc(p[0]); }).join('') + '</p>' +
+    '<p class="smp-small">' + esc(SMP.applies) + '</p>' +
+    '<div class="smp-sec">Delivery details<span class="stop">.</span></div><div class="smp-grid">' +
+      smpField('Date', esc(fDate(d))) + smpField('Time in', esc(fTime(d))) +
+      smpField('Delivery type', SMP.dtypes.map(function(t){ return smpBox(sm.dtype === t[0], t[1]); }).join(''), '', 'opts') +
+      smpField('Delivering company or courier', esc(sm.courier || '')) +
+      smpField('Booking reference / waybill or tracking no.', sm.booking ? '<span dir="ltr">' + esc(sm.booking) + '</span>' : 'None given', '', sm.booking ? '' : 'empty') +
+      smpField('Urgent sample (e.g. rapid neonatal genome)', smpYN(sm.urgent), '', 'yn') +
+      smpField('Received by (Client Care)', '<span id="smpRcvV"></span>', 'wide') + smpField('Out of hours', '<span id="smpOohV" style="display:contents"></span>', '', 'yn') +
+    '</div>' +
+    '<div class="smp-sec">Delivery person<span class="stop">.</span></div><div class="smp-grid g2">' +
+      smpField('Full name', esc(r.name)) + smpField('Position or title', esc(sm.position || '')) +
+      smpField('Company or organization', esc(r.company || '')) + smpField('Mobile number', '<span dir="ltr">' + esc(r.mobile) + '</span>') +
+      smpField('Emirates ID number (full, 15 digits)', '<span dir="ltr">' + esc(r.eid || '') + '</span>') +
+    '</div>' +
+    '<div class="smp-sec">Delivery person acknowledgment<span class="stop">.</span></div><p class="smp-ack">' + esc(SMP.ack) + '</p>' +
+    '<div class="smp-sec">Departure<span class="stop">.</span></div><p class="smp-dep">The time out and your signature on departure are added when you sign out on this iPad before you leave.</p>';
+  smpLive();
+}
+function smpLive(){
+  var v = tidy($('#smpRcv').value), e = $('#smpRcvV');
+  if (e){ e.textContent = v || 'Filled by Client Care'; e.parentNode.classList.toggle('empty', !v); }
+  var o = $('#smpOohV'); if (o) o.innerHTML = smpYN(smpOoh);
+  $('#oohChips').innerHTML = [['yes', 'Yes', true], ['no', 'No', false]].map(function(x){ return '<button type="button" class="chip" data-v="' + x[0] + '" aria-pressed="' + (smpOoh === x[2]) + '"><span>' + x[1] + '</span>' + TICK + '</button>'; }).join('');
+  $('#oohHelp').textContent = 'Set automatically from the time (working hours: ' + hoursText() + '). Reception can change it.';
+}
+var smpPad = makePad($('#smpSigPad'), $('#smpSigHint'), function(){ setErr($('#errSmpSig'), null); });
+window.addEventListener('resize', function(){ if (current === 'smp') smpPad.size(); });
+var smpSig = null, smpRcv = '', smpOoh = null, smpOohAuto = null, eidPhotoFailed = false;
+function openSmp(rec){
+  smpOohAuto = outOfHours(new Date(rec.ts));
+  if (smpOoh == null) smpOoh = smpOohAuto;
+  renderSmp(rec);
+  smpPad.clear(); setErr($('#errSmpSig'), null);
+  $('#smpWho').textContent = bidiIso(rec.name) + '  ·  ' + fDate(new Date());
+  show('smp'); $('#smpScroll').scrollTop = 0;
+  requestAnimationFrame(function(){ smpPad.size(); });
+  armIdle();
+}
+$('#smpRcv').addEventListener('input', function(){ smpLive(); });
+$('#smpRcv').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); this.blur(); } });
+$('#oohChips').addEventListener('click', function(e){ var b = e.target.closest('.chip'); if (!b) return; smpOoh = b.getAttribute('data-v') === 'yes'; smpLive(); });
+$('#smpBack').addEventListener('click', function(){ smpSig = null; show('form'); armIdle(); });
+$('#smpSigClear').addEventListener('click', function(){ smpPad.clear(); });
+$('#smpSignBtn').addEventListener('click', function(){
+  if (busy) return;
+  if (!smpPad.signed()){ setErr($('#errSmpSig'), 'Please sign in the box above.', null); $('#smpSigPad').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'center'}); return; }
+  setErr($('#errSmpSig'), null);
+  smpRcv = tidy($('#smpRcv').value).slice(0, 80);
+  smpPad.png().then(function(b){ smpSig = b; $('#visitForm').dispatchEvent(new Event('submit', {cancelable: true})); },
+    function(){ setErr($('#errSmpSig'), 'The signature could not be saved. Please try again.', null); });
+});
+/* --- the sample log page in the PDF, laid out like the printed form --- */
+function smpRR(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function trackW(ctx, t, size){ font(ctx, size, 700); var w = 0; for (var i = 0; i < t.length; i++) w += ctx.measureText(t[i]).width + size * .18; return w; }
+function labelLines(ctx, t, w, size){
+  var words = String(t).toUpperCase().split(' '), lines = [], line = '';
+  words.forEach(function(wd){ var c = line ? line + ' ' + wd : wd; if (line && trackW(ctx, c, size) > w){ lines.push(line); line = wd; } else line = c; });
+  if (line) lines.push(line); return lines;
+}
+function smpCheck(ctx, x, y, on, t){
+  smpRR(ctx, x, y - 7.4, 7.8, 7.8, 1.6); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#021A91'; ctx.lineWidth = .8; ctx.stroke();
+  if (on){ ctx.fillStyle = '#021A91'; ctx.fillRect(x + 2, y - 5.4, 3.8, 3.8); }
+  return 11 + txt(ctx, t, x + 11, y, {size: 8.6, weight: on ? 700 : 400, color: '#021A91'});
+}
+function smpRich(ctx, segs, x, y, w, size, lh){
+  var toks = [], lines = [[]], lw = 0;
+  segs.forEach(function(sg){ sg[0].split(/(\s+)/).forEach(function(t){ if (t) toks.push({t: /^\s+$/.test(t) ? ' ' : t, b: !!sg[1]}); }); });
+  toks.forEach(function(tk){
+    font(ctx, size, tk.b ? 700 : 400); tk.w = ctx.measureText(tk.t).width;
+    var L = lines[lines.length - 1];
+    if (tk.t === ' '){ if (L.length){ L.push(tk); lw += tk.w; } return; }
+    if (lw + tk.w > w && L.length){ while (L.length && L[L.length - 1].t === ' ') lw -= L.pop().w; lines.push([]); L = lines[lines.length - 1]; lw = 0; }
+    L.push(tk); lw += tk.w;
+  });
+  lines.forEach(function(L, i){ var cx = x; L.forEach(function(tk){ font(ctx, size, tk.b ? 700 : 400); ctx.fillStyle = tk.b ? '#021A91' : '#333A48'; ctx.textAlign = 'left'; ctx.fillText(tk.t, cx, y + i * lh); cx += tk.w; }); });
+  return y + lines.length * lh;
+}
+function smpPage(cv, W, H, r, logo, sig, osig, total, pageNo){
+  var ctx = page(cv, W, H), sm = r.smp || {}, d = new Date(r.ts), a = new Date(sm.at || r.ts), X = 36, CW = W - 72, LS = 6.2, G = 12;
+  var c3 = (CW - 2 * G) / 3, c2 = (CW - G) / 2, y = labCtl(ctx, logo, W, smpRows()) + 30;
+  title(ctx, SMP.title, X, y, 21);
+  y = smpRich(ctx, SMP.intro, X, y + 16, CW, 8.6, 11.4);
+  y = labPara(ctx, SMP.applies, X, y + 1, CW, 6.9, 9, {color: '#626C7C'});
+  function sec(name){
+    y += 13; var w = txt(ctx, name, X, y, {size: 12.5, weight: 700, color: '#021A91'}); txt(ctx, '.', X + w, y, {size: 12.5, weight: 700, color: '#F26B1D'});
+    ctx.fillStyle = '#71B5E2'; ctx.fillRect(X, y + 4, CW, 1); y += 14;
+  }
+  function yn(v){ return function(x, yy, w, h){ var b = yy + h / 2 + 3.2, xx = x + 8; xx += smpCheck(ctx, xx, b, v === true, 'Yes') + 16; smpCheck(ctx, xx, b, v === false, 'No'); }; }
+  function img(im, note){ return function(x, yy, w, h){
+    if (im){ var k = Math.min((w - 16) / im.naturalWidth, (h - 6) / im.naturalHeight); ctx.drawImage(im, x + 8, yy + (h - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k); }
+    else if (note) txt(ctx, note, x + 8, yy + h / 2 + 3, {size: 8.4, color: '#626C7C', max: w - 16});
+  }; }
+  function row(cells){
+    var ls = cells.map(function(c){ return labelLines(ctx, c.k, c.w, LS); }), n = Math.max.apply(null, ls.map(function(l){ return l.length; }));
+    var x = X, boxY = y + n * 8.2 + 2.5, maxH = 0;
+    cells.forEach(function(c, i){
+      ls[i].forEach(function(l, k){ label(ctx, l, x, y + 6 + (n - ls[i].length + k) * 8.2, LS); });
+      var h = c.h || 19;
+      smpRR(ctx, x, boxY, c.w, h, 5); ctx.fillStyle = c.fill || '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#71B5E2'; ctx.lineWidth = .9; ctx.stroke();
+      if (c.draw) c.draw(x, boxY, c.w, h);
+      else if (c.v) txt(ctx, c.v, x + 8, boxY + h / 2 + 3.3, {size: 9, weight: 700, color: '#021A91', max: c.w - 16});
+      maxH = Math.max(maxH, h); x += c.w + G;
+    });
+    y = boxY + maxH + 7;
+  }
+  sec('Delivery details');
+  row([{k: 'Date', w: c3, v: fDate(d)}, {k: 'Time in', w: c3, v: fTime(d)},
+    {k: 'Delivery type', w: c3, h: 31, draw: function(x, yy){ smpCheck(ctx, x + 8, yy + 12.5, sm.dtype === 'provider', SMP.dtypes[0][1]); smpCheck(ctx, x + 8, yy + 24.5, sm.dtype === 'client', SMP.dtypes[1][1]); }}]);
+  row([{k: 'Delivering company or courier', w: c3, v: sm.courier || ''}, {k: 'Booking reference / waybill or tracking no.', w: c3, v: sm.booking || ''},
+    {k: 'Urgent sample (e.g. rapid neonatal genome)', w: c3, draw: yn(sm.urgent)}]);
+  row([{k: 'Received by (Client Care)', w: 2 * c3 + G, v: sm.receivedBy || ''}, {k: 'Out of hours', w: c3, draw: yn(sm.ooh)}]);
+  sec('Delivery person');
+  row([{k: 'Full name', w: c2, v: r.name}, {k: 'Position or title', w: c2, v: sm.position || ''}]);
+  row([{k: 'Company or organization', w: c2, v: r.company || ''}, {k: 'Mobile number', w: c2, v: r.mobile}]);
+  row([{k: 'Emirates ID number (full, 15 digits)', w: c3, v: r.eid || ''}]);
+  sec('Delivery person acknowledgment');
+  y = labPara(ctx, SMP.ack, X, y + 1, CW, 8.4, 11) + 1;
+  var dw = 128;
+  row([{k: 'Signature on arrival', w: CW - G - dw, h: 46, fill: '#E8F4FC', draw: img(sig)}, {k: 'Date', w: dw, v: fDate(a) + ', ' + fTime(a)}]);
+  sec('Departure');
+  var o = r.out ? new Date(r.out.at) : null, sameDay = o && dayStart(o).getTime() === dayStart(d).getTime();
+  row([{k: 'Time out', w: dw, v: o ? (sameDay ? '' : fDate(o) + ', ') + fTime(o) : ''},
+    {k: 'Signature on departure', w: CW - G - dw, h: 46, fill: '#E8F4FC', draw: img(osig, r.out && r.out.by === 'staff' ? 'Signed out by staff' + (r.out.staffName ? ' (' + r.out.staffName + ')' : '') + '. The delivery person did not sign.' : '')}]);
+  var note = 'Signed electronically on ' + (r.device || settings.ipadName) + ': arrival ' + fDate(a) + ', ' + fTime(a) +
+    (r.out && r.out.by === 'visitor' ? '; departure ' + fDate(o) + ', ' + fTime(o) : '') + '.  Visit reference ' + r.ref + '.  Emirates ID photo: ' + (r.eidPhoto ? 'page 2.' : 'not taken.');
+  txt(ctx, note, X, y + 6, {size: 7.2, color: '#626C7C', max: CW});
+  ctx.fillStyle = '#E8F4FC'; ctx.fillRect(X, H - 58, CW, 18);
+  txt(ctx, SMP.foot, X + 8, H - 46, {size: 6.9, color: '#474747', max: CW - 190});
+  txt(ctx, 'Confidential once completed.', X + CW - 64, H - 46, {size: 6.9, color: '#474747', align: 'right'});
+  txt(ctx, 'Page ' + (pageNo || 1) + ' of ' + total, X + CW - 8, H - 46, {size: 6.9, color: '#474747', align: 'right'});
+}
+function makeSamplePdf(r){
+  var W = 595, H = 842, cv = document.createElement('canvas');
+  return Promise.all([loadImg(LOGO_SRC), loadIdPhoto(r), loadStoredImg(r.id + ':smp', r.smp.sig), loadOutSig(r)]).then(function(a){
+    var logo = a[0], photo = a[1], total = 1 + (photo ? 1 : 0);
+    smpPage(cv, W, H, r, logo, a[2], a[3], total);
+    return toJpeg(cv).then(function(j){
+      return idPage(cv, W, H, r, logo, photo, total, 2).then(function(j2){ var px = [cv.width, cv.height]; cv.width = cv.height = 0; return buildPdf([j].concat(j2 ? [j2] : []), px[0], px[1], W, H, 'Sample delivery visit log ' + r.ref); });
+    });
+  });
+}
+function recPdfName(r){ return (r && r.smp ? 'Bioscript-sample-log_' : 'Bioscript-visitor_') + r.ref + '.pdf'; }
+/* staff: add "Received by (Client Care)" after the visit */
+var rcvId = null;
+function openRcv(r){
+  rcvId = r.id;
+  $('#rcvText').textContent = 'Sample from ' + r.name + (r.smp && r.smp.courier ? ' (' + r.smp.courier + ')' : '') + ', signed in at ' + fTime(new Date(r.ts)) + '. Type the name of the Client Care staff member who received it.';
+  $('#rcvName').value = '';
+  $('#rcvModal').classList.add('show');
+  setTimeout(function(){ try { $('#rcvName').focus(); } catch(e){} }, 250);
+}
+$('#rcvNo').addEventListener('click', function(){ rcvId = null; $('#rcvModal').classList.remove('show'); });
+$('#rcvYes').addEventListener('click', function(){
+  var r = records.filter(function(x){ return x.id === rcvId; })[0], v = tidy($('#rcvName').value).slice(0, 80);
+  if (!v){ try { $('#rcvName').focus(); } catch(e){} return; }
+  $('#rcvModal').classList.remove('show'); rcvId = null;
+  if (!r || !r.smp) return;
+  var keep = r.smp.receivedBy; r.smp.receivedBy = v; r.smp.rcvAt = new Date().toISOString();
+  if (!store.set('bsv.records', records)){ r.smp.receivedBy = keep; alertBox('Sorry, this iPad could not save it.'); }
+  renderStaff();
+});
 
 /* =====================================================================
    Sign-out. The guest types the mobile number used at sign-in, checks the
@@ -3394,7 +3853,7 @@ function postMail(fields){
     type: 'message',
     attachments: [{contentType: 'application/vnd.microsoft.card.adaptive', contentUrl: null,
       content: {'$schema': 'http://adaptivecards.io/schemas/adaptive-card.json', type: 'AdaptiveCard', version: '1.2',
-        body: [{type: 'TextBlock', text: 'Signed NDA ' + fields.ref}]}}],
+        body: [{type: 'TextBlock', text: fields.kind === 'samplelog' ? fields.subject : 'Signed NDA ' + fields.ref}]}}],
     bsv: fields
   });
   return withTimeout(fetch(settings.mailUrl, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: body}), 60000)
@@ -3483,11 +3942,11 @@ function clearTimers(){
 }
 function armIdle(){
   clearTimeout(idleTimer);
-  if (current !== 'form' && current !== 'nda' && current !== 'lab' && current !== 'out') return;
+  if (current !== 'form' && current !== 'nda' && current !== 'lab' && current !== 'smp' && current !== 'out') return;
   idleTimer = setTimeout(function(){
     idleLeft = 20; $('#idleModal').classList.add('show'); tickIdle();
     idleCount = setInterval(tickIdle, 1000);
-  }, current === 'nda' || current === 'lab' ? 180000 : 90000);
+  }, current === 'nda' || current === 'lab' || current === 'smp' ? 180000 : 90000);
 }
 function tickIdle(){
   $('#idleText').textContent = fill(T[lang].idleText, {n: idleLeft});
@@ -3497,7 +3956,7 @@ $('#idleStay').addEventListener('click', function(){ clearInterval(idleCount); $
 $('#idleReset').addEventListener('click', function(){ goWelcome(); });
 ['pointerdown','keydown','input'].forEach(function(ev){
   document.addEventListener(ev, function(){
-    if ((current === 'form' || current === 'nda' || current === 'lab' || current === 'out') && !$('#idleModal').classList.contains('show')) armIdle();
+    if ((current === 'form' || current === 'nda' || current === 'lab' || current === 'smp' || current === 'out') && !$('#idleModal').classList.contains('show')) armIdle();
     if (current === 'staff' || current === 'pin') armStaff();
   }, true);
 });
@@ -3506,6 +3965,7 @@ function goWelcome(){
   labSig = labStaffSig = null; labStaffName = ''; try { labPad.clear(); staffPad.clear(); $('#labStaffName').value = ''; } catch(e){}
   $('#visitForm').reset(); resetState();
   outRec = null; outModalId = null; try { outPad.clear(); $('#outMobile').value = ''; } catch(e){}
+  smpSig = null; smpRcv = ''; smpOoh = smpOohAuto = null; rcvId = null; try { smpPad.clear(); $('#smpRcv').value = ''; } catch(e){}
   $$('.modal').forEach(function(m){ m.classList.remove('show'); });
   show('welcome');
 }
@@ -3584,15 +4044,16 @@ function periodStart(){
   var t = dayStart(new Date());
   if (period === '7d') t.setDate(t.getDate() - 6);
   else if (period === '30d') t.setDate(t.getDate() - 29);
-  else if (period === 'all' || period === 'inside') return null;
+  else if (period === 'all' || period === 'inside' || period === 'samples') return null;
   return t;
 }
 function filtered(){
   var from = periodStart(), q = query.toLowerCase();
   return records.filter(function(r){
     if (period === 'inside'){ if (visitState(r) !== 'in') return false; }
+    else if (period === 'samples'){ if (!r.smp) return false; }
     else if (from && new Date(r.ts) < from) return false;
-    if (q && (r.name + ' ' + r.mobile + ' ' + (r.eid || '') + ' ' + r.company + ' ' + (r.license || '') + ' ' + (r.dept ? deptLabel(r.dept) : '') + ' ' + r.email + ' ' + r.ref).toLowerCase().indexOf(q) < 0) return false;
+    if (q && (r.name + ' ' + r.mobile + ' ' + (r.eid || '') + ' ' + r.company + ' ' + (r.license || '') + ' ' + (r.dept ? deptLabel(r.dept) : '') + ' ' + r.email + ' ' + r.ref + ' ' + r.host + (r.smp ? ' ' + r.smp.courier + ' ' + r.smp.booking + ' ' + (r.smp.receivedBy || '') + (r.smp.urgent ? ' urgent' : '') : '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   }).sort(function(a, b){ return a.ts < b.ts ? 1 : -1; });
 }
@@ -3601,16 +4062,20 @@ function periodLabel(list){
   if (period === 'today') return 'Today, ' + fDate(now);
   if (period === 'inside') return 'Still inside, ' + fDate(now) + ' at ' + fTime(now);
   var from = periodStart();
-  if (period === 'all'){
-    if (!list.length) return 'All records';
+  if (period === 'all' || period === 'samples'){
+    var what = period === 'samples' ? 'All sample drop-offs' : 'All records';
+    if (!list.length) return what;
     var ts = list.map(function(r){ return r.ts; }).sort();
-    return 'All records, ' + fDate(new Date(ts[0])) + ' to ' + fDate(new Date(ts[ts.length-1]));
+    return what + ', ' + fDate(new Date(ts[0])) + ' to ' + fDate(new Date(ts[ts.length-1]));
   }
   return (period === '7d' ? 'Last 7 days, ' : 'Last 30 days, ') + fDate(from) + ' to ' + fDate(now);
 }
 function openStaff(){ period = 'today'; query = ''; $('#sSearch').value = ''; $('#setName').value = settings.ipadName; $('#setBadge').checked = settings.askBadge !== false;
   $('#setMailUrl').value = settings.mailUrl || ''; $('#mailStatus').textContent = mailStatusText(); runMailQueue();
   $('#setHosts').value = settings.hosts.map(function(h){ return h.en + (h.ar ? ' | ' + h.ar : ''); }).join('\n');
+  $('#setLabMail').value = settings.labMail || ''; $('#setLabTime').value = labTime(); labStatusText();
+  $('#setDeliver').value = settings.deliverTo.map(function(h){ return h.en + (h.ar ? ' | ' + h.ar : ''); }).join('\n');
+  $('#setHoursFrom').value = settings.hours.from; $('#setHoursTo').value = settings.hours.to; $('#setDays').value = DAYS_TXT[settings.hours.days] ? settings.hours.days : '12345';
   $('#settings').open = false; renderStaff(); show('staff'); armStaff(); }
 function renderStaff(){
   $$('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-period') === period); });
@@ -3618,16 +4083,18 @@ function renderStaff(){
   $('#sSub').textContent = settings.ipadName + '  ·  ' + records.length + (records.length === 1 ? ' record' : ' records') + ' saved on this iPad  ·  ' + stillInside().length + ' still inside  ·  NDA emails ' + (mailReady() ? 'on' : 'OFF: open Settings for this iPad and add the link');
   $('#sNote').textContent = list.length + (list.length === 1 ? ' visitor' : ' visitors') + ' shown  ·  Last PDF: ' + (settings.lastPdf ? fDate(new Date(settings.lastPdf)) + ', ' + fTime(new Date(settings.lastPdf)) : 'never') + '  ·  Last Excel: ' + (settings.lastXlsx ? fDate(new Date(settings.lastXlsx)) + ', ' + fTime(new Date(settings.lastXlsx)) : 'never');
   $('#pdfBtn').disabled = !list.length; $('#xlsBtn').disabled = !list.length;
-  if (!list.length){ $('#sList').innerHTML = '<p class="empty">' + (period === 'inside' ? 'Nobody is signed in right now.' : 'No visitors in this period.') + '</p>'; return; }
-  $('#sList').innerHTML = '<table class="tbl"><thead><tr><th>Signed in</th><th>Name</th><th>Mobile</th><th class="hide-sm">Company</th><th>Reason</th><th>Department</th><th class="hide-sm">Visiting</th><th></th></tr></thead><tbody>' +
+  var nSmp = list.filter(function(r){ return r.smp; }).length;
+  $('#smpPdfBtn').hidden = !nSmp; $('#smpPdfBtn').textContent = 'Sample logs PDF (' + nSmp + ')';
+  if (!list.length){ $('#sList').innerHTML = '<p class="empty">' + (period === 'inside' ? 'Nobody is signed in right now.' : (period === 'samples' ? 'No sample drop-offs saved on this iPad yet.' : 'No visitors in this period.')) + '</p>'; return; }
+  $('#sList').innerHTML = '<table class="tbl"><thead><tr><th>Signed in</th><th>Name</th><th>Mobile</th><th class="hide-sm">Company</th><th>Reason</th><th>Department</th><th class="hide-sm">Visiting / for</th><th></th></tr></thead><tbody>' +
     list.map(function(r){
       var d = new Date(r.ts);
       var st = visitState(r);
       return '<tr><td class="nw"><div>' + fDate(d) + '</div><div class="s">In ' + fTime(d) + '</div><div class="s">' + (st === 'out' ? 'Out ' + esc(outSummary(r)) : (st === 'in' ? 'Still inside' : 'Did not sign out')) + '</div>' + (st === 'out' && r.out.badge === false ? '<div class="s">Badge not returned</div>' : '') + '</td>' +
-        '<td><div class="n">' + esc(r.name) + '</div>' + (r.email ? '<div class="s">' + esc(r.email) + '</div>' : '') + (r.eidPhoto ? '<div class="s">ID photo saved</div>' : '') + (r.nda ? '<div class="s">NDA signed</div>' : '') + (r.lab ? '<div class="s">Lab form signed</div>' : '') + (mailState(r) ? '<div class="s">' + esc(mailState(r)) + '</div>' : '') + '</td>' +
-        '<td class="nw" dir="ltr">' + esc(r.mobile) + '</td><td class="hide-sm">' + esc(r.company || '–') + (r.license ? '<div class="s">Trade license ' + esc(r.license) + '</div>' : '') + '</td>' +
-        '<td>' + esc(typeLabel(r.type)) + '</td><td>' + esc(r.dept ? deptLabel(r.dept) : '–') + '</td><td class="hide-sm">' + esc(r.host) + '</td>' +
-        '<td class="nw">' + (st === 'in' ? '<button class="btn btn-secondary pdf sout" data-id="' + esc(r.id) + '">Sign out</button> ' : '') + '<button class="btn btn-secondary pdf" data-id="' + esc(r.id) + '">PDF</button>' + (mailReady() && r.nda && r.email ? ' <button class="btn btn-secondary pdf mail" data-id="' + esc(r.id) + '" title="Email the signed NDA again">Email</button>' : '') + '</td></tr>';
+        '<td><div class="n">' + esc(r.name) + '</div>' + (r.email ? '<div class="s">' + esc(r.email) + '</div>' : '') + (r.eidPhoto ? '<div class="s">ID photo saved</div>' : '') + (r.nda ? '<div class="s">NDA signed</div>' : '') + (r.lab ? '<div class="s">Lab form signed</div>' : '') + (r.smp ? '<div class="s">Sample log signed' + (r.smp.urgent ? ' · <strong>URGENT</strong>' : '') + '</div>' + (r.smp.shared ? '<div class="s">Emailed to lab ' + fDate(new Date(r.smp.shared)) + ', ' + fTime(new Date(r.smp.shared)) + '</div>' : (labMails().length ? '<div class="s">Lab email: waiting for ' + labTime() + '</div>' : '')) : '') + (mailState(r) ? '<div class="s">' + esc(mailState(r)) + '</div>' : '') + '</td>' +
+        '<td class="nw" dir="ltr">' + esc(r.mobile) + '</td><td class="hide-sm">' + esc(r.company || '–') + (r.license ? '<div class="s">Trade license ' + esc(r.license) + '</div>' : '') + (r.smp ? '<div class="s">Courier: ' + esc(r.smp.courier) + (r.smp.booking ? ' · ' + esc(r.smp.booking) : '') + '</div>' : '') + '</td>' +
+        '<td>' + esc(typeLabel(r.type)) + (r.smp ? '<div class="s">' + esc(smpDType(r.smp.dtype)) + (r.smp.ooh ? ' · Out of hours' : '') + '</div>' : '') + '</td><td>' + esc(r.dept ? deptLabel(r.dept) : '–') + '</td><td class="hide-sm">' + esc(r.host) + (r.smp ? '<div class="s">Received by: ' + esc(r.smp.receivedBy || '–') + '</div>' : '') + '</td>' +
+        '<td class="nw">' + (r.smp && !r.smp.receivedBy ? '<button class="btn btn-secondary pdf rcv" data-id="' + esc(r.id) + '">Received by</button> ' : '') + (st === 'in' ? '<button class="btn btn-secondary pdf sout" data-id="' + esc(r.id) + '">Sign out</button> ' : '') + '<button class="btn btn-secondary pdf" data-id="' + esc(r.id) + '">PDF</button>' + (mailReady() && r.nda && r.email ? ' <button class="btn btn-secondary pdf mail" data-id="' + esc(r.id) + '" title="Email the signed NDA again">Email</button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table>';
 }
 $$('.seg button').forEach(function(b){ b.addEventListener('click', function(){ period = b.getAttribute('data-period'); renderStaff(); }); });
@@ -3640,6 +4107,16 @@ $('#saveHosts').addEventListener('click', function(){
   if (!list.length) list = DEFAULT_HOSTS.slice();
   settings.hosts = list; saveSettings(); this.textContent = 'Saved'; var b = this; setTimeout(function(){ b.textContent = 'Save list'; }, 1500);
 });
+$('#saveDeliver').addEventListener('click', function(){
+  var list = $('#setDeliver').value.split('\n').map(function(l){ var p = l.split('|'); return {en:(p[0]||'').trim(), ar:(p[1]||'').trim()}; }).filter(function(h){ return h.en && !/^someone else$/i.test(h.en); });
+  if (!list.length) list = DEFAULT_DELIVER.slice();
+  settings.deliverTo = list; saveSettings(); this.textContent = 'Saved'; var b = this; setTimeout(function(){ b.textContent = 'Save list'; }, 1500);
+});
+$('#saveHours').addEventListener('click', function(){
+  var f = $('#setHoursFrom').value, t = $('#setHoursTo').value, b = this;
+  if (!/^\d\d:\d\d$/.test(f) || !/^\d\d:\d\d$/.test(t) || hmMin(t) <= hmMin(f)){ b.textContent = 'Please check the times'; setTimeout(function(){ b.textContent = 'Save hours'; }, 2200); return; }
+  settings.hours = {from: f, to: t, days: $('#setDays').value}; saveSettings(); b.textContent = 'Saved'; setTimeout(function(){ b.textContent = 'Save hours'; }, 1500);
+});
 $('#deleteAll').addEventListener('click', function(){
   $('#confirmText').textContent = 'This removes all ' + records.length + ' records from this iPad. It cannot be undone. Save a PDF or Excel file first if you need to keep them.';
   $('#confirmModal').classList.add('show');
@@ -3650,10 +4127,11 @@ $('#sList').addEventListener('click', function(e){
   var b = e.target.closest('.pdf'); if (!b) return;
   var r = records.filter(function(x){ return x.id === b.getAttribute('data-id'); })[0]; if (!r) return;
   if (b.classList.contains('sout')){ staffSignOut(r); return; }
+  if (b.classList.contains('rcv')){ openRcv(r); return; }
   if (b.classList.contains('mail')){ queueMail(r.id); alertBox('Sending the signed NDA to ' + r.email + '…'); renderStaff(); return; }
   b.disabled = true; b.textContent = '…';
-  savePdf(function(){ return makeRecordPdf(r); }, 'Bioscript-visitor_' + r.ref + '.pdf', 'en')
-    .then(function(res){ if (res === 'saved') alertBox('Saved: Bioscript-visitor_' + r.ref + '.pdf'); })
+  savePdf(function(){ return makeRecordPdf(r); }, recPdfName(r), 'en')
+    .then(function(res){ if (res === 'saved') alertBox('Saved: ' + recPdfName(r)); })
     .catch(function(){ alertBox('Sorry, the PDF could not be made. Please try again.'); })
     .then(function(){ b.disabled = false; b.textContent = 'PDF'; });
 });
@@ -3805,8 +4283,8 @@ function makeLogPdf(list, period){
         y += 22;
         rows.forEach(function(r){
           var d = new Date(r.ts), x = 36, cells = [
-            [fDate(d), fTime(d) + (r.out ? ' – ' + fTime(new Date(r.out.at)) : (visitState(r) === 'in' ? ' · inside' : ' · no sign-out'))], [r.name, r.email], [r.mobile, ''], [r.company || '–', r.license ? 'License ' + r.license : ''],
-            [typeLabel(r.type), ''], [r.dept ? deptLabel(r.dept) : '–', ''], [r.host, ''], [r.ref, '']
+            [fDate(d), fTime(d) + (r.out ? ' – ' + fTime(new Date(r.out.at)) : (visitState(r) === 'in' ? ' · inside' : ' · no sign-out'))], [r.name, r.email], [r.mobile, ''], [r.company || '–', r.license ? 'License ' + r.license : (r.smp && r.smp.booking ? 'Waybill ' + r.smp.booking : '')],
+            [typeLabel(r.type), r.smp ? (r.smp.urgent ? 'URGENT · ' : '') + (r.smp.courier || '') : ''], [r.dept ? deptLabel(r.dept) : '–', ''], [r.host, r.smp && r.smp.receivedBy ? 'Rcvd: ' + r.smp.receivedBy : ''], [r.ref, '']
           ];
           cells.forEach(function(c, ci){
             txt(ctx, c[0], x + 6, y + 13, {size:9.2, weight: ci === 1 ? 700 : 400, color: ci === 1 ? '#021A91' : '#474747', max: cols[ci].w - 12});
@@ -3845,6 +4323,7 @@ function idPage(cv, W, H, r, logo, photo, total, pageNo){
   return toJpeg(cv);
 }
 function makeRecordPdf(r){
+  if (r && r.smp) return makeSamplePdf(r);
   var W = 595, H = 842, cv = document.createElement('canvas'), d = new Date(r.ts);
   return Promise.all([loadImg(LOGO_SRC), loadIdPhoto(r), loadSig(r), loadLabSigs(r), loadOutSig(r)]).then(function(a){ var logo = a[0], photo = a[1], sig = a[2], labS = a[3], outSig = a[4], plan = ndaPlan(cv, r), total = 1 + (photo ? 1 : 0) + (plan ? plan.pages.length : 0) + (r.lab ? 2 : 0) + (r.out ? 1 : 0);
     var ctx = page(cv, W, H);
@@ -3975,9 +4454,11 @@ function makeXlsx(list, period){
   var cols = [
     {h:'Date', w:14}, {h:'Time', w:9}, {h:'Full name', w:26}, {h:'Mobile number', w:18}, {h:'Emirates ID', w:21}, {h:'ID photo', w:16},
     {h:'Email', w:30}, {h:'Company or organisation', w:27}, {h:'Trade license', w:18}, {h:'Address', w:30}, {h:'Reason for visit', w:23}, {h:'Department', w:18}, {h:'Visiting', w:26},
-    {h:'Form language', w:15}, {h:'iPad', w:19}, {h:'Privacy consent', w:17}, {h:'NDA', w:28}, {h:'NDA email', w:24}, {h:'Lab form', w:28}, {h:'Time out', w:22}, {h:'Time here', w:13}, {h:'Signed out by', w:22}, {h:'Badge returned', w:16}, {h:'Reference', w:13}
+    {h:'Form language', w:15}, {h:'iPad', w:19}, {h:'Privacy consent', w:17}, {h:'NDA', w:28}, {h:'NDA email', w:24}, {h:'Lab form', w:28}, {h:'Time out', w:22}, {h:'Time here', w:13}, {h:'Signed out by', w:22}, {h:'Badge returned', w:16},
+    {h:'Position or title', w:22}, {h:'Delivery type', w:30}, {h:'Delivering company or courier', w:28}, {h:'Booking ref / waybill / tracking', w:26}, {h:'Urgent sample', w:15}, {h:'Out of hours', w:14}, {h:'Received by (Client Care)', w:26}, {h:'Sample log', w:30},
+    {h:'Reference', w:13}
   ];
-  function cn(i){ return String.fromCharCode(65 + i); }
+  function cn(i){ return (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : '') + String.fromCharCode(65 + i % 26); }
   var LAST = cn(cols.length - 1), lastRow = HEAD + Math.max(list.length, 1);
   function serial(d){ return (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 86400000; }
   function str(ref, s, st){ s = String(s == null ? '' : s); return s ? '<c r="' + ref + '" s="' + st + '" t="inlineStr"><is><t xml:space="preserve">' + xe(s) + '</t></is></c>' : '<c r="' + ref + '" s="' + st + '"/>'; }
@@ -3996,7 +4477,10 @@ function makeXlsx(list, period){
     var cells = [
       [serial(d), 6, 1], [(d.getHours() * 60 + d.getMinutes()) / 1440, 8, 1], [r.name, 7], [r.mobile, 5], [r.eid, 5],
       [r.eidPhoto ? 'Yes (in visitor PDF)' : 'No', 5], [r.email, 5], [r.company, 5], [r.license, 5], [r.address, 5], [typeLabel(r.type), 5], [r.dept ? deptLabel(r.dept) : '', 5], [r.host, 5],
-      [r.lang === 'ar' ? 'Arabic' : 'English', 5], [r.device || settings.ipadName, 5], [r.consent === false ? 'No' : 'Yes', 5], [r.nda ? 'Signed ' + fDate(new Date(r.nda.at)) + ', ' + fTime(new Date(r.nda.at)) + ' (in visitor PDF)' : 'Not required', 5], [r.mail && r.mail.sent ? 'Sent ' + fDate(new Date(r.mail.sent)) + ', ' + fTime(new Date(r.mail.sent)) : (r.mail && r.mail.waiting ? 'Waiting to send' : ''), 5], [r.lab ? 'Signed ' + fDate(new Date(r.lab.at)) + ', ' + fTime(new Date(r.lab.at)) + (r.lab.staffName ? ' · staff: ' + r.lab.staffName : '') : 'Not required', 5], [r.out ? fDate(new Date(r.out.at)) + ', ' + fTime(new Date(r.out.at)) : (visitState(r) === 'in' ? 'Still inside' : 'Did not sign out'), 5], [r.out ? fDur(new Date(r.out.at) - new Date(r.ts)) : '', 5], [r.out ? (r.out.by === 'staff' ? 'Staff' + (r.out.staffName ? ': ' + r.out.staffName : '') : 'Visitor') : '', 5], [r.out ? (r.out.badge === true ? 'Yes' : (r.out.badge === false ? 'No' : 'Not asked')) : '', 5], [r.ref, 5]
+      [r.lang === 'ar' ? 'Arabic' : 'English', 5], [r.device || settings.ipadName, 5], [r.consent === false ? 'No' : 'Yes', 5], [r.nda ? 'Signed ' + fDate(new Date(r.nda.at)) + ', ' + fTime(new Date(r.nda.at)) + ' (in visitor PDF)' : 'Not required', 5], [r.mail && r.mail.sent ? 'Sent ' + fDate(new Date(r.mail.sent)) + ', ' + fTime(new Date(r.mail.sent)) : (r.mail && r.mail.waiting ? 'Waiting to send' : ''), 5], [r.lab ? 'Signed ' + fDate(new Date(r.lab.at)) + ', ' + fTime(new Date(r.lab.at)) + (r.lab.staffName ? ' · staff: ' + r.lab.staffName : '') : 'Not required', 5], [r.out ? fDate(new Date(r.out.at)) + ', ' + fTime(new Date(r.out.at)) : (visitState(r) === 'in' ? 'Still inside' : 'Did not sign out'), 5], [r.out ? fDur(new Date(r.out.at) - new Date(r.ts)) : '', 5], [r.out ? (r.out.by === 'staff' ? 'Staff' + (r.out.staffName ? ': ' + r.out.staffName : '') : 'Visitor') : '', 5], [r.out ? (r.out.badge === true ? 'Yes' : (r.out.badge === false ? 'No' : 'Not asked')) : '', 5],
+      [r.smp ? r.smp.position : '', 5], [r.smp ? smpDType(r.smp.dtype) : '', 5], [r.smp ? r.smp.courier : '', 5], [r.smp ? r.smp.booking : '', 5], [r.smp ? (r.smp.urgent ? 'Yes' : 'No') : '', 5], [r.smp ? (r.smp.ooh ? 'Yes' : 'No') : '', 5], [r.smp ? r.smp.receivedBy || '' : '', 5],
+      [r.smp ? 'Signed on arrival ' + fDate(new Date(r.smp.at || r.ts)) + ', ' + fTime(new Date(r.smp.at || r.ts)) + (r.out && r.out.by === 'visitor' ? '; departure signed' : '') : '', 5],
+      [r.ref, 5]
     ];
     rows.push('<row r="' + n + '" ht="24" customHeight="1">' + cells.map(function(c, ci){ return c[2] ? num(cn(ci) + n, c[0], c[1]) : str(cn(ci) + n, c[0], c[1]); }).join('') + '</row>');
   });
@@ -4014,7 +4498,7 @@ function makeXlsx(list, period){
     '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.6" header="0.3" footer="0.3"/>' +
     '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
     '<headerFooter><oddFooter>&amp;L&amp;8Confidential. Contains personal data.&amp;R&amp;8Page &amp;P of &amp;N</oddFooter></headerFooter>' +
-    (list.length ? '<ignoredErrors><ignoredError sqref="D' + FIRST + ':E' + lastRow + ' I' + FIRST + ':I' + lastRow + ' S' + FIRST + ':S' + lastRow + '" numberStoredAsText="1"/></ignoredErrors>' : '') +
+    (list.length ? '<ignoredErrors><ignoredError sqref="D' + FIRST + ':E' + lastRow + ' I' + FIRST + ':I' + lastRow + ' S' + FIRST + ':S' + lastRow + ' AA' + FIRST + ':AA' + lastRow + '" numberStoredAsText="1"/></ignoredErrors>' : '') +
     '<drawing r:id="rId1"/></worksheet>';
 
   var F = function(extra, size, color){ return '<font>' + extra + '<sz val="' + size + '"/><color rgb="FF' + color + '"/><name val="Dubai"/><family val="2"/></font>'; };
@@ -4084,6 +4568,153 @@ function makeXlsx(list, period){
   return zipStore(files);
 }
 
+
+/* =====================================================================
+   Sample logs: one PDF with a summary and every log (+ Emirates ID scan),
+   for staff to download, and the daily email to the laboratory team.
+   ===================================================================== */
+function smpSummaryPages(cv, W, H, list, span, logo, start, total){
+  var per = 20, chunks = [], out = [];
+  for (var i = 0; i < list.length; i += per) chunks.push(list.slice(i, i + per));
+  var cols = [{h: 'Date / in–out', w: 88}, {h: 'Delivery person', w: 118}, {h: 'Company / courier', w: 112}, {h: 'Waybill', w: 70}, {h: 'Urgent', w: 40}, {h: 'Received by', w: 95}];
+  var chain = Promise.resolve();
+  chunks.forEach(function(rows, ci){
+    chain = chain.then(function(){
+      var ctx = page(cv, W, H);
+      header(ctx, logo, W);
+      title(ctx, 'Sample delivery log', 36, 118, 22);
+      txt(ctx, span + '   ·   ' + list.length + (list.length === 1 ? ' delivery' : ' deliveries') + '   ·   ' + settings.ipadName, 36, 137, {size: 10, max: W - 72});
+      var y = 152; ctx.fillStyle = '#E8F4FC'; ctx.fillRect(36, y, W - 72, 22);
+      var x = 36; cols.forEach(function(c){ label(ctx, c.h, x + 5, y + 14, 6); x += c.w; });
+      y += 22;
+      rows.forEach(function(r){
+        var d = new Date(r.ts), sm = r.smp || {}, o = r.out ? new Date(r.out.at) : null;
+        var cells = [[fDate(d), fTime(d) + (o ? ' – ' + fTime(o) : (visitState(r) === 'in' ? ' · inside' : ' · no sign-out'))], [r.name, r.mobile], [sm.courier || r.company || '', smpDType(sm.dtype)], [sm.booking || '–', ''], [sm.urgent ? 'Yes' : 'No', sm.ooh ? 'Out of hrs' : ''], [sm.receivedBy || '–', 'Ref ' + r.ref]];
+        x = 36;
+        cells.forEach(function(c, k){
+          txt(ctx, c[0], x + 5, y + 13, {size: 8.6, weight: k === 1 || (k === 4 && sm.urgent) ? 700 : 400, color: k === 1 || (k === 4 && sm.urgent) ? '#021A91' : '#474747', max: cols[k].w - 10});
+          if (c[1]) txt(ctx, c[1], x + 5, y + 24, {size: 7.2, color: '#626C7C', max: cols[k].w - 10});
+          x += cols[k].w;
+        });
+        y += 30; ctx.fillStyle = '#B9DAF1'; ctx.fillRect(36, y - .5, W - 72, .6);
+      });
+      if (ci === chunks.length - 1) txt(ctx, 'The signed log of each delivery and the Emirates ID scan follow on the next pages.', 36, y + 18, {size: 9, color: '#474747'});
+      footer(ctx, W, H, start + ci, total);
+      return toJpeg(cv).then(function(j){ out.push(j); });
+    });
+  });
+  return chain.then(function(){ return out; });
+}
+function makeSampleBook(list, span, small){
+  list = list.filter(function(r){ return r.smp; }).sort(function(a, b){ return a.ts < b.ts ? -1 : 1; });
+  var W = 595, H = 842, cv = document.createElement('canvas'), keep = PK;
+  if (small) PK = 1.6;   // smaller file for email
+  return loadImg(LOGO_SRC).then(function(logo){
+    return Promise.all(list.map(function(r){ return Promise.all([loadIdPhoto(r), loadStoredImg(r.id + ':smp', r.smp.sig), loadOutSig(r)]); })).then(function(imgs){
+      var sumPages = Math.max(1, Math.ceil(list.length / 20)), total = sumPages;
+      imgs.forEach(function(a){ total += 1 + (a[0] ? 1 : 0); });
+      return smpSummaryPages(cv, W, H, list, span, logo, 1, total).then(function(out){
+        var n = sumPages, chain = Promise.resolve();
+        list.forEach(function(r, i){
+          chain = chain.then(function(){
+            var a = imgs[i];
+            smpPage(cv, W, H, r, logo, a[1], a[2], total, ++n);
+            return toJpeg(cv).then(function(j){ out.push(j); return a[0] ? idPage(cv, W, H, r, logo, a[0], total, ++n).then(function(j2){ out.push(j2); }) : null; });
+          });
+        });
+        return chain.then(function(){ var px = [cv.width, cv.height]; cv.width = cv.height = 0; return buildPdf(out, px[0], px[1], W, H, 'Sample delivery log ' + span); });
+      });
+    });
+  }).then(function(b){ PK = keep; return b; }, function(e){ PK = keep; throw e; });
+}
+function labMails(){ return String(settings.labMail || '').split(/[;,\s]+/).filter(function(x){ return x && emailOk(x); }); }
+function labReady(){ return mailReady() && labMails().length > 0; }
+function labTime(){ return /^\d\d:\d\d$/.test(settings.labTime || '') ? settings.labTime : '18:00'; }
+function labCut(now){   // the last daily send time that has passed
+  var t = dayStart(now); t.setMinutes(hmMin(labTime()));
+  if (now < t) t.setDate(t.getDate() - 1);
+  return t;
+}
+function spanText(list){
+  var a = new Date(list[0].ts), b = new Date(list[list.length - 1].ts);
+  return dayStart(a).getTime() === dayStart(b).getTime() ? fDate(a) : fDate(a) + ' to ' + fDate(b);
+}
+function labMailHtml(list, span){
+  var th = 'style="text-align:left;padding:6px 10px;background:#E8F4FC;color:#021A91;font-size:12px;border-bottom:2px solid #71B5E2"', td = 'style="padding:6px 10px;border-bottom:1px solid #B9DAF1;font-size:13px;color:#333A48"';
+  return '<div style="font-family:Segoe UI,Arial,sans-serif;color:#333A48">' +
+    '<p style="font-size:15px;color:#021A91;font-weight:bold;margin:0 0 6px">Sample delivery log, ' + esc(span) + '</p>' +
+    '<p style="margin:0 0 14px;font-size:13px">' + list.length + (list.length === 1 ? ' delivery' : ' deliveries') + ' signed in on ' + esc(settings.ipadName) + '. The signed logs and the Emirates ID scans are in the attached PDF.</p>' +
+    '<table style="border-collapse:collapse" cellpadding="0" cellspacing="0"><tr><th ' + th + '>Date</th><th ' + th + '>In</th><th ' + th + '>Out</th><th ' + th + '>Delivery person</th><th ' + th + '>Company / courier</th><th ' + th + '>Waybill</th><th ' + th + '>Delivery type</th><th ' + th + '>Urgent</th><th ' + th + '>Out of hours</th><th ' + th + '>Received by</th></tr>' +
+    list.map(function(r){
+      var d = new Date(r.ts), sm = r.smp || {}, o = r.out ? new Date(r.out.at) : null;
+      return '<tr><td ' + td + '>' + esc(fDate(d)) + '</td><td ' + td + '>' + fTime(d) + '</td><td ' + td + '>' + (o ? fTime(o) : (visitState(r) === 'in' ? 'Still inside' : 'No sign-out')) + '</td><td ' + td + '><b>' + esc(r.name) + '</b><br>' + esc(r.mobile) + '</td><td ' + td + '>' + esc(sm.courier || r.company || '') + '</td><td ' + td + '>' + esc(sm.booking || '–') + '</td><td ' + td + '>' + esc(smpDType(sm.dtype)) + '</td><td ' + td + '>' + (sm.urgent ? '<b style="color:#021A91">YES</b>' : 'No') + '</td><td ' + td + '>' + (sm.ooh ? 'Yes' : 'No') + '</td><td ' + td + '>' + esc(sm.receivedBy || '–') + '</td></tr>';
+    }).join('') + '</table>' +
+    '<p style="margin:14px 0 0;font-size:11px;color:#626C7C">Sent automatically by the visitor sign-in iPad. Confidential: contains personal data. Keep it secure.</p></div>';
+}
+function sendLabLog(list){
+  list = list.slice().sort(function(a, b){ return a.ts < b.ts ? -1 : 1; });
+  var span = spanText(list), a = new Date(list[0].ts), b = new Date(list[list.length - 1].ts);
+  var subject = 'Sample delivery log – ' + span + ' – ' + settings.ipadName + ' (' + list.length + (list.length === 1 ? ' delivery)' : ' deliveries)');
+  var file = 'Bioscript-sample-deliveries_' + fIso(a) + (fIso(a) !== fIso(b) ? '_to_' + fIso(b) : '') + '.pdf';
+  return makeSampleBook(list, span, true).then(function(bytes){
+    var now = new Date();
+    return postMail({kind: 'samplelog', to: labMails().join(';'), subject: subject, html: labMailHtml(list, span), file: file, pdf: bytesToB64(bytes),
+      name: 'Laboratory team', ref: 'Sample log ' + fIso(a), signed: fDate(now) + ', ' + fTime(now), lang: 'en', count: list.length});
+  });
+}
+var labBusy = false;
+function labStatusText(msg){
+  var el = $('#labStatus'); if (!el) return;
+  if (msg){ el.textContent = msg; return; }
+  var waiting = records.filter(function(r){ return r.smp && !r.smp.shared; }).length;
+  el.textContent = !labMails().length ? 'Daily email is OFF: type the laboratory team email above and tap Save.'
+    : (!mailReady() ? 'Daily email is waiting for the Power Automate link (below).'
+    : 'Daily email is ON: to ' + labMails().join('; ') + ' at ' + labTime() + '.' + (settings.labLast ? ' Last sent ' + fDate(new Date(settings.labLast)) + ', ' + fTime(new Date(settings.labLast)) + '.' : '') + (waiting ? ' ' + waiting + ' not sent yet.' : '') + (settings.labErr ? ' Last problem: ' + settings.labErr + '.' : ''));
+}
+function markShared(list, when){ list.forEach(function(r){ r.smp.shared = when; }); store.set('bsv.records', records); settings.labLast = when; settings.labErr = ''; settings.labRetry = ''; saveSettings(); }
+function runLabDaily(){
+  if (labBusy || !labReady() || navigator.onLine === false) return;
+  var now = new Date();
+  if (settings.labRetry && now < new Date(settings.labRetry)) return;
+  var cut = labCut(now), list = records.filter(function(r){ return r.smp && !r.smp.shared && new Date(r.ts) < cut; });
+  if (!list.length) return;
+  labBusy = true;
+  sendLabLog(list).then(function(){ markShared(list, new Date().toISOString()); },
+    function(e){ settings.labErr = mailErrText(e); settings.labRetry = new Date(Date.now() + 10 * 60000).toISOString(); saveSettings(); })
+  .then(function(){ labBusy = false; if (current === 'staff'){ labStatusText(); renderStaff(); } });
+}
+setInterval(runLabDaily, 60 * 1000);
+window.addEventListener('online', runLabDaily);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) setTimeout(runLabDaily, 3000); });
+setTimeout(runLabDaily, 8000);
+$('#saveLabMail').addEventListener('click', function(){
+  var raw = $('#setLabMail').value.trim(), parts = raw.split(/[;,\s]+/).filter(Boolean), bad = parts.filter(function(x){ return !emailOk(x); });
+  if (bad.length){ labStatusText('Please check this address: ' + bad[0]); return; }
+  var t = $('#setLabTime').value;
+  settings.labMail = parts.join('; '); settings.labTime = /^\d\d:\d\d$/.test(t) ? t : '18:00'; settings.labRetry = ''; saveSettings();
+  $('#setLabMail').value = settings.labMail; $('#setLabTime').value = labTime();
+  labStatusText(); if (parts.length) setTimeout(runLabDaily, 500);
+});
+$('#sendLabNow').addEventListener('click', function(){
+  var btn = this, today = dayStart(new Date()), list = records.filter(function(r){ return r.smp && new Date(r.ts) >= today; });
+  if (!labReady()){ labStatusText(!labMails().length ? 'Please type the laboratory team email and tap Save first.' : 'Please add the Power Automate link first (below).'); return; }
+  if (!list.length){ labStatusText('No sample drop-offs today on this iPad, so there is nothing to send.'); return; }
+  btn.disabled = true; labStatusText('Sending ' + list.length + (list.length === 1 ? ' log' : ' logs') + ' to ' + labMails().join('; ') + '…');
+  sendLabLog(list).then(function(){ markShared(list, new Date().toISOString()); labStatusText('Sent to ' + labMails().join('; ') + '. It should arrive within a minute.'); renderStaff(); },
+    function(e){ labStatusText('Could not send: ' + mailErrText(e) + '.'); })
+  .then(function(){ btn.disabled = false; });
+});
+$('#smpPdfBtn').addEventListener('click', function(){
+  var list = filtered().filter(function(r){ return r.smp; }); if (!list.length) return;
+  var btn = this, label = btn.textContent; btn.disabled = true; btn.textContent = 'Making PDF…';
+  var span = spanText(list.slice().sort(function(a, b){ return a.ts < b.ts ? -1 : 1; }));
+  var fname = 'Bioscript-sample-logs_' + (settings.ipadName.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'iPad') + '_' + fIso(new Date()) + '.pdf';
+  savePdf(function(){ return makeSampleBook(list, span, list.length > 25); }, fname, 'en')
+    .then(function(res){ if (res === 'saved') alertBox('Saved: ' + fname); })
+    .catch(function(){ alertBox('Sorry, the PDF could not be made. Please try again.'); })
+    .then(function(){ btn.disabled = false; btn.textContent = label; });
+});
+
 /* ---------------- start ---------------- */
 $$('.js-logo').forEach(function(img){ img.src = LOGO_SRC; });
 $$('.js-dot[data-src]').forEach(function(el){ setDisplay(el, el.getAttribute('data-src'), 'en'); });
@@ -4093,10 +4724,10 @@ resetState();
 show('welcome');
 
 /* ---------------- one-step email setup for another iPad ---------------- */
-var PAGE_VER = '7dec-out';
+var PAGE_VER = '9dec-sample2';
 var FLOW_RE = /^https:\/\/[^\/?#\s]+\.powerplatform\.com(:443)?\/\S*[?&]sig=\S+$/;
 function isStandalone(){ try { return navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); } catch(e){ return false; } }
-function setupLink(){ return location.origin + location.pathname + '?v=' + PAGE_VER + '&setup=' + encodeURIComponent(settings.mailUrl); }
+function setupLink(){ return location.origin + location.pathname + '?v=' + PAGE_VER + '&setup=' + encodeURIComponent(settings.mailUrl) + (settings.labMail ? '&lab=' + encodeURIComponent(settings.labMail) + '&labt=' + encodeURIComponent(labTime()) : ''); }
 function drawQr(canvas, text){
   var qr = new BSV_QR.QRCode(-1, BSV_QR.L.M); qr.addData(text); qr.make();
   var n = qr.getModuleCount(), quiet = 4, size = n + quiet * 2, scale = Math.max(3, Math.floor(640 / size)), ctx = canvas.getContext('2d');
@@ -4118,6 +4749,11 @@ function mailOffNote(){ var n = $('#mailOffNote'); if (n) n.hidden = mailReady()
   try { u = new URLSearchParams(location.search).get('setup') || ''; } catch(e){}
   var h = String(location.hash || '');
   if (!u && h.indexOf('#mail=') === 0){ u = h.slice(6); try { if (/^https%3A/i.test(u)) u = decodeURIComponent(u); } catch(e){} }
+  try {
+    var qs = new URLSearchParams(location.search), lm = qs.get('lab') || '', lt = qs.get('labt') || '';
+    var lp = lm.split(/[;,\s]+/).filter(Boolean);
+    if (lp.length && lp.every(function(x){ return emailOk(x); }) && (lm + '|' + lt) !== settings.labFromLink){ settings.labMail = lp.join('; '); if (/^\d\d:\d\d$/.test(lt)) settings.labTime = lt; settings.labFromLink = lm + '|' + lt; saveSettings(); }
+  } catch(e){}
   if (!u){ mailOffNote(); return; }
   if (!FLOW_RE.test(u)){ clearSetupHash(); mailOffNote(); return; }
   var app = isStandalone(), changed = settings.mailUrl !== u;
